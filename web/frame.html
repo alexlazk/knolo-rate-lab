@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Rate Lab · Faro</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <span class="logo"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M0 0h12v40H0zm15 0h10v26H15zm13 0h12v12H28zM15 29h10v11H15zm13-14h12v25H28z"/></svg>Rate Lab</span>
+      <span class="topline" data-i="tag"></span>
+      <div class="right">
+        <div class="langs"><button title="English" data-lang="en" lang="en">EN</button><button title="Español" data-lang="es" lang="es">ES</button></div>
+        <button class="outline" id="check" disabled><span data-i="check"></span> ↗</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to verify these local receipts.</noscript>
+    <div id="invalid" role="alert" hidden></div>
+    <div id="workspace" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow" data-i="eyebrow"></div>
+          <h1 data-i="title"></h1>
+        </div>
+        <p data-i="lead"></p>
+      </div>
+      <nav id="editions">
+        <button data-edition="first"><span>01</span> <b data-i="first"></b></button>
+        <button data-edition="revised"><span>02</span> <b data-i="revised"></b></button>
+        <button data-edition="totals"><span>03</span> <b data-i="totals"></b></button>
+        <span class="seal"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m6 10 2.7 2.7L14 7" stroke="currentColor" stroke-width="1.7" fill="none"/></svg><span data-i="verified"></span></span>
+      </nav>
+      <div class="spread">
+        <section class="board">
+          <div class="duo">
+            <figure><figcaption><span data-i="t1"></span><b id="n1"></b></figcaption><div id="a" class="matrix" aria-hidden="true"></div></figure>
+            <figure><figcaption><span data-i="t2"></span><b id="n2"></b></figcaption><div id="b" class="matrix" aria-hidden="true"></div></figure>
+          </div>
+          <div class="key">
+            <span id="keyIntro"><i class="mark introColor"></i><span data-i="intro"></span></span>
+            <span id="keyStudio"><i class="mark studioColor"></i><span data-i="studio"></span></span>
+            <span id="keyAll"><i class="mark plainColor"></i><span data-i="done"></span></span>
+            <span><i class="mark empty"></i><span data-i="notDone"></span></span>
+          </div>
+          <p class="hint" data-i="guide"></p>
+        </section>
+        <section class="detail" aria-live="polite">
+          <div class="eyebrow" data-i="kicker"></div>
+          <h2 id="verdict"></h2>
+          <p id="story"></p>
+          <table>
+            <thead><tr><th data-i="course"></th><th>T1</th><th>T2</th><th data-i="change"></th></tr></thead>
+            <tbody id="rates"></tbody>
+          </table>
+          <p class="hint" id="note"></p>
+        </section>
+      </div>
+      <section id="weights" class="lower">
+        <div>
+          <div class="eyebrow" data-i="whatIf"></div>
+          <h2 data-i="mixTitle"></h2>
+          <p class="copy" data-i="mixLead"></p>
+          <input type="range" id="mix" min="0" max="100" value="80" step="1">
+          <div class="labels"><span id="shareIntro"></span><span id="shareStudio"></span></div>
+          <button id="reset" data-i="reset"></button>
+        </div>
+        <div class="explain">
+          <div class="numbers"><span id="mix1"></span> <span aria-hidden="true">→</span> <span id="mix2"></span></div>
+          <div class="formula" aria-live="polite">
+            <div><b id="fixed"></b><small data-i="fixed"></small></div><span id="operator">+</span>
+            <div><b id="residual"></b><small data-i="residual"></small></div><span>=</span>
+            <div><b id="raw"></b><small data-i="observed"></small></div>
+          </div>
+          <p class="hint" id="explanation"></p>
+        </div>
+      </section>
+      <section id="missing" class="lower" hidden>
+        <h2 data-i="missingTitle"></h2><p class="copy" data-i="missingBody"></p>
+      </section>
+      <footer>
+        <span data-i="footer"></span><button id="proof"><span data-i="view"></span> ↗</button>
+      </footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawerHead"><h2 id="drawerTitle" data-i="evidence"></h2><button id="close" autofocus>×</button></div>
+    <div class="body">
+      <div class="eyebrow" id="which"></div>
+      <p data-i="boundary"></p>
+      <dl id="pins"></dl>
+      <div class="actions"><button id="swap" data-i="swap"></button><button id="download" data-i="download"></button></div>
+      <p role="status" id="outcome"></p>
+      <details><summary data-i="rawData"></summary><pre id="ledger"></pre></details>
+      <details><summary data-i="method"></summary><pre id="methodText"></pre></details>
+      <details><summary data-i="cli"></summary><pre id="cli"></pre></details>
+      <details><summary data-i="license"></summary><pre id="copyright"></pre></details>
+    </div>
+  </dialog>
+  <script>/* CLIENT */</script>
+</body>
+</html>

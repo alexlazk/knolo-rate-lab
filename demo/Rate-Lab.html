@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Rate Lab · Faro</title>
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #f8f8f3;
+  --ink: #181e29;
+  --quiet: #555e69;
+  --line: #d1d6d6;
+  --blue: #1b4ed5;
+  --clay: #b54419;
+  --mono: ui-monospace, Consolas, monospace;
+}
+html {
+  font:
+    16px/1.46 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body,
+figure,
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #9d4c18;
+  outline-offset: 4px;
+}
+button:hover,
+summary:hover {
+  color: var(--blue);
+}
+.wrap {
+  max-width: 1250px;
+  width: 90%;
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.top,
+.logo,
+.right,
+.seal,
+.key,
+.key > span,
+footer,
+.drawerHead,
+.actions,
+.labels,
+nav {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: 78px;
+  gap: 24px;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1.4px;
+  gap: 12px;
+  white-space: nowrap;
+}
+.logo svg {
+  width: 31px;
+  color: var(--blue);
+}
+.topline,
+.hint,
+.eyebrow,
+nav span,
+.labels,
+footer,
+.key,
+.formula small,
+.actions {
+  font-size: 13px;
+}
+.topline {
+  color: var(--quiet);
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.right {
+  margin-left: auto;
+  gap: 24px;
+}
+.langs {
+  display: flex;
+  gap: 2px;
+}
+.langs button {
+  font: 600 13px var(--mono);
+  padding: 10px 8px;
+  color: var(--quiet);
+}
+.langs button[aria-pressed='true'] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.outline,
+.actions button {
+  border: 1px solid #aeb6bc;
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 9px 15px;
+  font-weight: 600;
+}
+.outline:hover,
+.actions button:hover {
+  background: #ebeffb;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: end;
+  gap: 45px;
+  margin: 44px 0 34px;
+}
+.eyebrow {
+  font: 600 12px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--blue);
+}
+h1,
+h2 {
+  font:
+    normal clamp(40px, 4.5vw, 68px) / 1.035 Georgia,
+    serif;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+h1 {
+  margin-top: 14px;
+}
+.intro p {
+  font-size: 17px;
+  color: #444d59;
+  max-width: 43ch;
+  margin-bottom: 3px;
+  text-wrap: pretty;
+}
+nav {
+  border-bottom: 1px solid var(--ink);
+  gap: clamp(15px, 3vw, 47px);
+}
+nav button {
+  font-size: 15px;
+  color: var(--quiet);
+  white-space: nowrap;
+  border-bottom: 4px solid transparent;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 14px 1px 13px;
+}
+nav b {
+  font-weight: 600;
+}
+nav button span {
+  font-family: var(--mono);
+  opacity: 0.92;
+}
+nav button[aria-pressed='true'] {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+.seal {
+  margin-left: auto;
+  gap: 7px;
+  color: #235c52;
+}
+.seal svg {
+  width: 18px;
+}
+.spread,
+.lower {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 5.6%;
+  border-bottom: 1px solid var(--line);
+  padding: 34px 0 31px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+}
+.board {
+  max-width: 600px;
+  align-self: center;
+  width: 100%;
+}
+figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 1px 15px;
+}
+figcaption span {
+  font-size: 14px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+figcaption b {
+  font-size: clamp(27px, 3vw, 45px);
+  line-height: 1;
+  font-weight: 620;
+  letter-spacing: -0.052em;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2.1%;
+  aspect-ratio: 1;
+}
+.mark {
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  background: currentColor;
+  transition:
+    background 0.25s,
+    color 0.28s,
+    border-color 0.26s;
+}
+.introColor {
+  color: var(--blue);
+}
+.studioColor {
+  color: var(--clay);
+  border-radius: 19%;
+}
+.plainColor {
+  color: #515968;
+}
+.mark.empty {
+  border: 1.5px solid currentColor;
+  background: none;
+  opacity: 0.77;
+}
+.key {
+  gap: 21px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.key > span {
+  gap: 7px;
+}
+.key i {
+  width: 12px;
+  height: 12px;
+}
+.hint {
+  line-height: 1.5;
+  color: var(--quiet);
+  margin-top: 10px;
+}
+.detail {
+  align-self: center;
+  min-width: 0;
+}
+h2 {
+  font-size: clamp(29px, 2.8vw, 41px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.detail h2,
+.lower h2 {
+  margin: 12px 0;
+}
+#story,
+.copy,
+.body p {
+  color: #38414e;
+  font-size: 16px;
+  max-width: 56ch;
+}
+table {
+  border-collapse: collapse;
+  margin: 20px 0 0;
+  width: 100%;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 16px;
+}
+th,
+td {
+  padding: 11px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child {
+  text-align: left;
+}
+thead th {
+  font-size: 12px;
+  color: var(--quiet);
+  font-weight: 550;
+}
+tbody th {
+  font-size: 14px;
+  font-weight: 600;
+}
+td small {
+  font-size: 12px;
+  color: var(--quiet);
+  display: block;
+}
+tr:last-child td,
+tr:last-child th {
+  font-weight: 650;
+}
+tr:last-child td small {
+  font-weight: 400;
+}
+#note {
+  margin-top: 13px;
+}
+.lower {
+  padding: 42px 0;
+  align-items: center;
+}
+.lower h2 {
+  font-size: 32px;
+}
+.copy {
+  max-width: 54ch;
+}
+#mix {
+  display: block;
+  width: 100%;
+  margin: 25px 0 8px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  min-height: 22px;
+}
+.labels {
+  justify-content: space-between;
+  font-weight: 650;
+}
+.labels span:first-child {
+  color: var(--blue);
+}
+.labels span:last-child {
+  color: var(--clay);
+}
+#reset,
+#proof {
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#reset {
+  margin-top: 18px;
+}
+.numbers {
+  display: flex;
+  gap: 15px;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 580;
+  letter-spacing: -0.05em;
+}
+.numbers span:nth-child(2) {
+  font-weight: 350;
+  color: #77808c;
+}
+.formula {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.formula b,
+.formula > span {
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.formula small {
+  display: block;
+  color: var(--quiet);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.formula > span {
+  font-weight: 400;
+  color: var(--quiet);
+}
+#fixed {
+  color: var(--blue);
+}
+#explanation {
+  margin-top: 18px;
+}
+footer {
+  justify-content: space-between;
+  color: var(--quiet);
+  padding: 24px 0 36px;
+  gap: 20px;
+}
+#proof {
+  color: var(--blue);
+  white-space: nowrap;
+}
+dialog {
+  padding: 0;
+  width: min(660px, 93%);
+  max-height: 90vh;
+  background: var(--paper);
+  color: var(--ink);
+  border: none;
+  border-radius: 9px;
+  box-shadow: 0 24px 60px #13192735;
+}
+dialog[open] {
+  animation: rise 0.18s ease-out;
+}
+dialog::backdrop {
+  background: #111d3060;
+}
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.drawerHead {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--paper);
+  justify-content: space-between;
+  padding: 20px 29px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.drawerHead h2 {
+  font-size: 30px;
+}
+#close {
+  width: 40px;
+  font-size: 30px;
+}
+.body {
+  padding: 25px 29px;
+}
+.body p {
+  margin: 12px 0;
+}
+dt,
+summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+dt {
+  margin: 12px 0 3px;
+}
+dd,
+pre {
+  font: 13px/1.55 var(--mono);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+summary {
+  cursor: pointer;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+.actions button {
+  font-size: 13px;
+}
+#outcome {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 14px;
+}
+#invalid {
+  margin: 48px 0;
+  color: var(--clay);
+}
+@media (max-width: 1000px) {
+  .topline {
+    display: none;
+  }
+  .intro {
+    gap: 25px;
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .spread,
+  .lower {
+    gap: 4.3%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .seal span {
+    font-size: 12px;
+  }
+  .key {
+    gap: 10px 13px;
+  }
+  .duo {
+    gap: 7%;
+  }
+  .formula {
+    gap: 8px;
+  }
+}
+@media (max-width: 810px) {
+  .wrap {
+    max-width: 640px;
+  }
+  .top {
+    height: 65px;
+  }
+  .intro,
+  .spread,
+  .lower {
+    display: block;
+  }
+  .intro {
+    margin: 30px 0 16px;
+  }
+  .intro p {
+    margin-top: 15px;
+    font-size: 16px;
+    max-width: none;
+  }
+  .seal {
+    display: none;
+  }
+  nav {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  nav button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .board {
+    max-width: 550px;
+    margin: auto;
+  }
+  .spread {
+    padding-top: 25px;
+  }
+  .detail,
+  .explain {
+    margin-top: 32px;
+  }
+  .lower {
+    padding: 30px 0;
+  }
+  .lower .copy {
+    margin-top: 10px;
+  }
+  .detail h2,
+  .lower h2 {
+    font-size: 30px;
+  }
+  .mark.empty {
+    border-width: 1px;
+  }
+}
+@media (max-width: 520px) {
+  .wrap {
+    width: 91%;
+  }
+  .logo {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .logo svg {
+    width: 24px;
+  }
+  .top,
+  .right {
+    gap: 10px;
+  }
+  .outline {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .langs button {
+    padding: 9px 6px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  nav button span {
+    display: none;
+  }
+  .key,
+  .hint,
+  td small,
+  .labels,
+  .formula small {
+    font-size: 12px;
+  }
+  figcaption {
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 11px;
+  }
+  figcaption span {
+    font-size: 12px;
+  }
+  table {
+    font-size: 14px;
+  }
+  tbody th {
+    font-size: 13px;
+  }
+  footer {
+    display: block;
+  }
+  #proof {
+    display: block;
+    margin-top: 15px;
+  }
+  .body,
+  .drawerHead {
+    padding: 16px;
+  }
+  .drawerHead h2 {
+    font-size: 24px;
+  }
+  .formula {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .langs button {
+    padding-inline: 4px;
+  }
+  .top,
+  .right {
+    gap: 4px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .formula b {
+    font-size: 15px;
+  }
+  .labels span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  header .right,
+  nav button:not([aria-pressed='true']),
+  #reset,
+  #proof {
+    display: none;
+  }
+  body {
+    print-color-adjust: exact;
+  }
+  .spread,
+  .lower {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <span class="logo"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M0 0h12v40H0zm15 0h10v26H15zm13 0h12v12H28zM15 29h10v11H15zm13-14h12v25H28z"/></svg>Rate Lab</span>
+      <span class="topline" data-i="tag"></span>
+      <div class="right">
+        <div class="langs"><button title="English" data-lang="en" lang="en">EN</button><button title="Español" data-lang="es" lang="es">ES</button></div>
+        <button class="outline" id="check" disabled><span data-i="check"></span> ↗</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to verify these local receipts.</noscript>
+    <div id="invalid" role="alert" hidden></div>
+    <div id="workspace" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow" data-i="eyebrow"></div>
+          <h1 data-i="title"></h1>
+        </div>
+        <p data-i="lead"></p>
+      </div>
+      <nav id="editions">
+        <button data-edition="first"><span>01</span> <b data-i="first"></b></button>
+        <button data-edition="revised"><span>02</span> <b data-i="revised"></b></button>
+        <button data-edition="totals"><span>03</span> <b data-i="totals"></b></button>
+        <span class="seal"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m6 10 2.7 2.7L14 7" stroke="currentColor" stroke-width="1.7" fill="none"/></svg><span data-i="verified"></span></span>
+      </nav>
+      <div class="spread">
+        <section class="board">
+          <div class="duo">
+            <figure><figcaption><span data-i="t1"></span><b id="n1"></b></figcaption><div id="a" class="matrix" aria-hidden="true"></div></figure>
+            <figure><figcaption><span data-i="t2"></span><b id="n2"></b></figcaption><div id="b" class="matrix" aria-hidden="true"></div></figure>
+          </div>
+          <div class="key">
+            <span id="keyIntro"><i class="mark introColor"></i><span data-i="intro"></span></span>
+            <span id="keyStudio"><i class="mark studioColor"></i><span data-i="studio"></span></span>
+            <span id="keyAll"><i class="mark plainColor"></i><span data-i="done"></span></span>
+            <span><i class="mark empty"></i><span data-i="notDone"></span></span>
+          </div>
+          <p class="hint" data-i="guide"></p>
+        </section>
+        <section class="detail" aria-live="polite">
+          <div class="eyebrow" data-i="kicker"></div>
+          <h2 id="verdict"></h2>
+          <p id="story"></p>
+          <table>
+            <thead><tr><th data-i="course"></th><th>T1</th><th>T2</th><th data-i="change"></th></tr></thead>
+            <tbody id="rates"></tbody>
+          </table>
+          <p class="hint" id="note"></p>
+        </section>
+      </div>
+      <section id="weights" class="lower">
+        <div>
+          <div class="eyebrow" data-i="whatIf"></div>
+          <h2 data-i="mixTitle"></h2>
+          <p class="copy" data-i="mixLead"></p>
+          <input type="range" id="mix" min="0" max="100" value="80" step="1">
+          <div class="labels"><span id="shareIntro"></span><span id="shareStudio"></span></div>
+          <button id="reset" data-i="reset"></button>
+        </div>
+        <div class="explain">
+          <div class="numbers"><span id="mix1"></span> <span aria-hidden="true">→</span> <span id="mix2"></span></div>
+          <div class="formula" aria-live="polite">
+            <div><b id="fixed"></b><small data-i="fixed"></small></div><span id="operator">+</span>
+            <div><b id="residual"></b><small data-i="residual"></small></div><span>=</span>
+            <div><b id="raw"></b><small data-i="observed"></small></div>
+          </div>
+          <p class="hint" id="explanation"></p>
+        </div>
+      </section>
+      <section id="missing" class="lower" hidden>
+        <h2 data-i="missingTitle"></h2><p class="copy" data-i="missingBody"></p>
+      </section>
+      <footer>
+        <span data-i="footer"></span><button id="proof"><span data-i="view"></span> ↗</button>
+      </footer>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawerHead"><h2 id="drawerTitle" data-i="evidence"></h2><button id="close" autofocus>×</button></div>
+    <div class="body">
+      <div class="eyebrow" id="which"></div>
+      <p data-i="boundary"></p>
+      <dl id="pins"></dl>
+      <div class="actions"><button id="swap" data-i="swap"></button><button id="download" data-i="download"></button></div>
+      <p role="status" id="outcome"></p>
+      <details><summary data-i="rawData"></summary><pre id="ledger"></pre></details>
+      <details><summary data-i="method"></summary><pre id="methodText"></pre></details>
+      <details><summary data-i="cli"></summary><pre id="cli"></pre></details>
+      <details><summary data-i="license"></summary><pre id="copyright"></pre></details>
+    </div>
+  </dialog>
+  <script>(()=>{var ne=(e,t)=>()=>(e&&(t=e(e=0)),t);var N,y=ne(()=>{N={license:`Rate Lab
+
+The synthetic Faro records, comparison rules and examples are original to this project.
+The generated demo includes a bundled, minified subset of @knolo/core 6.2.4.
+The following attribution comes from that project's NOTICE.
+
+KnoLo Core
+Copyright (c) 2025 Sam Paniagua
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+`,editions:{first:{v5:"S05MT1Y1AAAFAAAAgAAAAEtOTE9TQjEAAQAAAAAAAAAKDwAAAAAAAG8DAAAAAAAA0bZBsNr5OPm6ZIM88yw1Qn4QTHgQbXZ6/E6LeaplhBOnKIi+XKQ/QlRst9wsZ1ak8AakafAqFO6qPWZUop2s368mvmlKkM4Qlh3QeL981hCe2spqF48sWaK+Sw4zQmC7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABLU0VHAQEAAIYJAAAAAAAAlKjnOE5kp73HBwDAKx/9f1rmh1f4AMZ7Eb4a0Xdqi4KCpGVieXRlc1kDZ3NvdXJjZTogZmFyby9sZWRnZXIubWQKbG9jYXRvcjogbGluZXMgMS0xOQoKIyBDb3Vyc2UgbGVkZ2VyIMK3IFJlZ2lzdHJvIGRlIGN1cnNvcwpSYXRlTGFiIGNvbXBsZXRpb24gY291bnRzIMK3IGZpbmFsaXphY2nDs24gcG9yIGN1cnNvIMK3IGZpcnN0IHJlbGVhc2UgwrcgMS4wLjAKCkF0IHRoZSBmaWN0aW9uYWwgRmFybyBsZWFybmluZyBjZW50ZXIsIGVhY2ggZW5yb2xsbWVudCBiZWxvbmdzIHRvIG9uZSBjb3Vyc2UgcGVyIHRlcm0uIENvdW50cyBjb3ZlciB0aGUgZW50aXJlIHRlcm0uIEVhY2ggY29tcGxldGlvbiBjb3VudHMgb25jZS4gVGhlIGZpcnN0IHJlbGVhc2UgdXNlZCB0aGUgaW50YWtlIGxhYmVsLiBTZWUgdGhlIGNvcnJlY3Rpb24gYmVmb3JlIHF1b3RpbmcgdGhpcyBlZGl0aW9uIGFzIGN1cnJlbnQuCgpFbiBlbCBjZW50cm8gZmljdGljaW8gRmFybywgY2FkYSBpbnNjcmlwY2nDs24gY29ycmVzcG9uZGUgYSB1biBjdXJzbyBwb3IgcGVyaW9kby4gQ2FkYSBmaW5hbGl6YWNpw7NuIGN1ZW50YSB1bmEgdmV6LiBFc3RhIHZlcnNpw7NuIHVzYSBlbCBjdXJzbyBpbmRpY2FkbyBlbiBsYSBpbnNjcmlwY2nDs24uIENvbnN1bHRhIGxhIGNvcnJlY2Npw7NuIGFudGVzIGRlIGNpdGFyIGNpZnJhcyB2aWdlbnRlcy4KCmBgYGNzdgp0ZXJtLGNvdXJzZSxjb21wbGV0ZWQsZW5yb2xsZWQKVDEsaW50cm8sNzIsODAKVDEsc3R1ZGlvLDEwLDIwClQxLGFsbCw4MiwxMDAKVDIsaW50cm8sMTksMjAKVDIsc3R1ZGlvLDQ4LDgwClQyLGFsbCw2NywxMDAKYGBgCgpTb3VyY2UgSUQgLyBGdWVudGU6IGZhcm8tZmlyc3QuIFN5bnRoZXRpYyB0ZWFjaGluZyBkYXRhIMK3IGRhdG9zIGRpZMOhY3RpY29zIGZpY3RpY2lvcy4gQXBhY2hlLTIuMC5iaWR4R3NoYTI1Ni0wMjQ2NTdkZWRiMDQ1NDZmMGFiODZiOTI2MzY1ZDI5YThhNjBmMmE3OGFkNWRlNTg5OTUxZGMzNjc0NTg5N2Y1ZGtpbmRlY2h1bmtkbWV0YaNnbG9jYXRvcmpsaW5lcyAxLTE5ZHBhdGhuZmFyby9sZWRnZXIubWRlc2NvcGVlZmlsZXOkZWJ5dGVzWQTrc291cmNlOiBmYXJvL21ldGhvZC5tZApsb2NhdG9yOiBsaW5lcyAxLTkKCiMgQ29tcGFyaW5nIGNvdXJzZXMgwrcgQ29tcGFyYWNpw7NuIGRlIGN1cnNvcwpSYXRlTGFiIGNvbXBsZXRpb24gbWV0aG9kIMK3IG3DqXRvZG8gZGUgZmluYWxpemFjacOzbiDCtyBSTDEKClVzZSBvbmUgcGlubmVkIGVkaXRpb24gcGVyIGFuc3dlci4gRGl2aWRlIGNvbXBsZXRlZCBieSBlbnJvbGxlZC4gVmVyaWZ5IHRoYXQgY291cnNlIGNvdW50cyBzdW0gdG8gdGhlIHRlcm0gdG90YWxzLiBDb21wYXJlIFQyIHdpdGggVDEgaW4gcGVyY2VudGFnZSBwb2ludHMuIEZvciBlYWNoIHRlcm0gY29tcHV0ZSBpdHMgcmF0ZSB3aXRoIFQxIGVucm9sbG1lbnQgc2hhcmVzIGhlbGQgZml4ZWQuIEJyZWFrIHRoZSBvdmVyYWxsIGNoYW5nZSBpbnRvIHRoZSBjaGFuZ2UgYXQgZml4ZWQgc2hhcmVzIHBsdXMgdGhlIHJlc2lkdWFsIGZyb20gdGhlIGNoYW5nZWQgbWl4LiBSZXBvcnQgYSByZXZlcnNhbCBvbmx5IHdoZW4gYm90aCBjb3Vyc2UgcmF0ZXMgbW92ZSBzdHJpY3RseSBhZ2FpbnN0IHRoZSBvdmVyYWxsIGNoYW5nZS4gSWYgYSBzcGxpdCBvciBhIHJhdGUgaXMgdW5hdmFpbGFibGUsIGFic3RhaW4gZnJvbSB0aGUgY291cnNlIGNvbXBhcmlzb24uIFRoaXMgaXMgZGVzY3JpcHRpdmUuIFRoZSBkYXRhIGNhbm5vdCBlc3RhYmxpc2ggYSB0ZWFjaGluZyBlZmZlY3QuCgpVc2EgdW5hIHNvbGEgdmVyc2nDs24gZW4gY2FkYSByZXNwdWVzdGEuIERpdmlkZSBsYXMgZmluYWxpemFjaW9uZXMgZW50cmUgbGFzIGluc2NyaXBjaW9uZXMuIENvbXBydWViYSBxdWUgbG9zIGN1cnNvcyBzdW1lbiBsb3MgdG90YWxlcy4gQ29tcGFyYSBUMiBjb24gVDEgZW4gcHVudG9zIHBvcmNlbnR1YWxlcy4gVXNhIGxhIGRpc3RyaWJ1Y2nDs24gZGUgVDEgcGFyYSBwb25kZXJhciBsYXMgdGFzYXMgZGUgYW1ib3MgcGVyaW9kb3MuIFNlcGFyYSBlbCBjYW1iaW8gY29uIHBlc29zIGZpam9zIGRlbCBjYW1iaW8gcG9yIGNvbXBvc2ljacOzbi4gU29sbyBoYXkgaW52ZXJzacOzbiBzaSBsYXMgZG9zIHRhc2FzIHBvciBjdXJzbyBjYW1iaWFuIGVuIHNlbnRpZG8gY29udHJhcmlvIGFsIHRvdGFsLiBTaW4gZGVzZ2xvc2UgbyBzaW4gdW5hIHRhc2EsIGluZGljYSBxdWUgbGEgY29tcGFyYWNpw7NuIHBvciBjdXJzbyBlcyBpbmRldGVybWluYWRhLiBObyBhdHJpYnV5YXMgZWwgY2FtYmlvIGEgbGEgZW5zZcOxYW56YS4KCk1ldGhvZCBJRCAvIE3DqXRvZG86IFJMMS4gQXBhY2hlLTIuMC5iaWR4R3NoYTI1Ni1jZjI5ODg3M2IxNzQ0ZjhhNmIxNWZjNTc3MTA1YWMzYzMyZWRkYzlhM2MwYmYwMjEwNzUwZDE3Mzk0MTkzYzNlZGtpbmRlY2h1bmtkbWV0YaNnbG9jYXRvcmlsaW5lcyAxLTlkcGF0aG5mYXJvL21ldGhvZC5tZGVzY29wZWVmaWxlc0tTRUcCAQAAFAQAAAAAAAB0BH7kKLYmHrjb+Lv61GPa5QCXLBT/29t/gaz8KQ0NgYKqZWFjdG9yaWtub2xvLWJveGxhY3RvckNvdW50ZXIBYmlkeEdzaGEyNTYtOWE4YWE1NWYxMTlmOWRjMWFlNzhkN2RjOTU0ZjYyZmY5OTMwOTI5NjlkYWZkZjU3ZmJjOWJhZjg0Y2FlNjZjNmRraW5kbGRvY3VtZW50LnB1dGdwYXJlbnRzgGdwYXlsb2FkeEdzaGEyNTYtMDI0NjU3ZGVkYjA0NTQ2ZjBhYjg2YjkyNjM2NWQyOWE4YTYwZjJhNzhhZDVkZTU4OTk1MWRjMzY3NDU4OTdmNWpwcm92ZW5hbmNloWhvYmplY3RJZHhHc2hhMjU2LTAyNDY1N2RlZGIwNDU0NmYwYWI4NmI5MjYzNjVkMjlhOGE2MGYyYTc4YWQ1ZGU1ODk5NTFkYzM2NzQ1ODk3ZjVmdGFyZ2V0eEdzaGEyNTYtMDI0NjU3ZGVkYjA0NTQ2ZjBhYjg2YjkyNjM2NWQyOWE4YTYwZjJhNzhhZDVkZTU4OTk1MWRjMzY3NDU4OTdmNW10cmFuc2FjdGlvbklkeEdzaGEyNTYtMmQ0YWY0ZTIwMGY4YzRjN2FlMDdlMTNjZTFjNmVhOTQxMzI3MmEyMjk4MjYwNGZkYmU1NmQzYjE4NzcyNjY4OWd2ZXJzaW9uAaplYWN0b3Jpa25vbG8tYm94bGFjdG9yQ291bnRlcgJiaWR4R3NoYTI1Ni1kOGRlMDBhMmUxMmYyOGZhY2VmMTVlYTJhM2JmZTQyNTY4ZWZlYzUxMWY0MWM4MTFlYTdiYzNhZjdiYzliZDIyZGtpbmRsZG9jdW1lbnQucHV0Z3BhcmVudHOBeEdzaGEyNTYtMmQ0YWY0ZTIwMGY4YzRjN2FlMDdlMTNjZTFjNmVhOTQxMzI3MmEyMjk4MjYwNGZkYmU1NmQzYjE4NzcyNjY4OWdwYXlsb2FkeEdzaGEyNTYtY2YyOTg4NzNiMTc0NGY4YTZiMTVmYzU3NzEwNWFjM2MzMmVkZGM5YTNjMGJmMDIxMDc1MGQxNzM5NDE5M2MzZWpwcm92ZW5hbmNloWhvYmplY3RJZHhHc2hhMjU2LWNmMjk4ODczYjE3NDRmOGE2YjE1ZmM1NzcxMDVhYzNjMzJlZGRjOWEzYzBiZjAyMTA3NTBkMTczOTQxOTNjM2VmdGFyZ2V0eEdzaGEyNTYtY2YyOTg4NzNiMTc0NGY4YTZiMTVmYzU3NzEwNWFjM2MzMmVkZGM5YTNjMGJmMDIxMDc1MGQxNzM5NDE5M2MzZW10cmFuc2FjdGlvbklkeEdzaGEyNTYtMmQ0YWY0ZTIwMGY4YzRjN2FlMDdlMTNjZTFjNmVhOTQxMzI3MmEyMjk4MjYwNGZkYmU1NmQzYjE4NzcyNjY4OWd2ZXJzaW9uAUtTRUcDAQAAPwMAAAAAAABxQUUapRi3dqUbrE5UWRBb9BodAoxW0qclyzvG0BgORa1lYWN0b3Jpa25vbG8tYm94aWV2ZW50Um9vdHhHc2hhMjU2LWZkNWI0YTM1MzJkZTZlMzEwMjQ1NDU1MTlmZGNjNzUxZmM4OGY2NmMyMjQzZWExZTI0ZTcxZWQ0YmMxYzhmZjJyZXZlbnRTZWdtZW50RGlnZXN0eEdzaGEyNTYtNzQwNDdlZTQyOGI2MjYxZWI4ZGJmOGJiZmFkNDYzZGFlNTAwOTcyYzE0ZmZkYmRiN2Y4MWFjZmMyOTBkMGQ4MWpvYmplY3RSb290eEdzaGEyNTYtMjVmZTFhNDNhNjRmODRiNDU4NTkzMTY3ZmQxMzI0ZjA4N2VjOTBhNzNkZDAzNmViMWFmYWM1YzIyMzE2ZDA4OXNvYmplY3RTZWdtZW50RGlnZXN0eEdzaGEyNTYtOTRhOGU3Mzg0ZTY0YTdiZGM3MDcwMGMwMmIxZmZkN2Y1YWU2ODc1N2Y4MDBjNjdiMTFiZTFhZDE3NzZhOGI4MmdwYXJlbnRzgGpwb2xpY3lSb290eEdzaGEyNTYtZjhhMjJhNWYxY2MzNzAwYWYxNTA1NjM0M2JhODM3MmM4MDkyN2ZlNWM2MThiZDY5YTlmZmViNDY2MDhkZjMzNm9ydW50aW1lQ29udHJhY3R4R3NoYTI1Ni0yMWMxNGNiZjkxMzliN2NiMzE4NmU5MDgxNjY4NjY4YTdkYWI3NjJmNDkwYTExYzRhODZiZWQ1YzBlYWQyY2E4anNjaGVtYVJvb3R4R3NoYTI1Ni1iYWJhZjY0YzFjMGU2NzM0MTE1MDRiOWQwMTVmNjJlNzIzYjkwNTgwMzViN2Q1ZTU2NzhiYmIzMDE2M2E1ZTg2aHNlcXVlbmNlAW90cmFuc2FjdGlvblJvb3R4R3NoYTI1Ni05ODY1Yzg1MTg4NjUzMjk4MmEwMDdiNmJlODY0YjFlM2Q1NGYxYjlkMjgyYjEyODc2NmE1ZmVmYzdhNzI1MWE4Z3ZlcnNpb24BZXZpZXdzoWdsZXhpY2FseEdzaGEyNTYtMmUxNjlkMWU5ZDcwY2FiOTIzMjlkMGIxMDZlNzgzYzk0MzI1NTBkZTRjYmJjNmUzNmUzYWFiNDFjNGQ0NjU0Nw==",pin:{sha256:"b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",stateRoot:"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf"},en:{receipt:`{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",
+    "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_5ff4fa71eb6e44399b652016",
+    "createdAt": "2026-12-15T01:08:47.170Z",
+    "imageId": "rates",
+    "byteSha256": "b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",
+    "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",
+    "query": "RateLab completion",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 11,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "ratelab",
+              "phrase": false
+            },
+            {
+              "text": "completion",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-ae1d8ec7726557af53f306b202c715871bb3a749137e19996efbd07535e5158e",
+      "hits": [
+        {
+          "objectId": "sha256-024657dedb04546f0ab86b926365d29a8a60f2a78ad5de589951dc36745897f5",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-c464f596cfc77735c22f225e826aada4f18d7c811416095778451e38e5ea4340"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-ae1d8ec7726557af53f306b202c715871bb3a749137e19996efbd07535e5158e",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-024657dedb04546f0ab86b926365d29a8a60f2a78ad5de589951dc36745897f5",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-95d96527b63905e80b74fc3c85640c96330885219d447a974f7f292b7c85ad68"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-024657dedb04546f0ab86b926365d29a8a60f2a78ad5de589951dc36745897f5",
+        "start": 0,
+        "end": 871
+      },
+      {
+        "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+        "start": 0,
+        "end": 1259
+      }
+    ]
+  }
+}
+`,output:{verify:{ok:!0,version:"knolo-receipt-bundle-v1",type:"openclaw-knolo-query-v1",receiptId:"qr_5ff4fa71eb6e44399b652016",byteSha256:"b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",stateRoot:"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",principal:"box:reader",redactedCaller:!0,integrity:"record-and-replay",decision:"allow"},cite:{version:"knolo-verified-answer-v1",bundleSha256:"sha256-769d51793832b5638215443d7d75c0eb3b455c93f8e0f3383cf203eb4632f565",pack:{byteSha256:"b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",stateRoot:"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf"}}}},es:{receipt:`{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",
+    "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_f3f68a11baa64741bd4ddd8b",
+    "createdAt": "2026-12-15T01:08:48.542Z",
+    "imageId": "rates",
+    "byteSha256": "b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",
+    "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",
+    "query": "RateLab finalización",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 9,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "ratelab",
+              "phrase": false
+            },
+            {
+              "text": "finalización",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-9a2e08a7e4b624ed4295fb7907029599569bdeaa5ffa6ec214a3b919d7a586cc",
+      "hits": [
+        {
+          "objectId": "sha256-024657dedb04546f0ab86b926365d29a8a60f2a78ad5de589951dc36745897f5",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-f4440ae3522603f9b5dec0a1ffa71f86f82ad1e2b6e525d077faed11f976f835"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-9a2e08a7e4b624ed4295fb7907029599569bdeaa5ffa6ec214a3b919d7a586cc",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-024657dedb04546f0ab86b926365d29a8a60f2a78ad5de589951dc36745897f5",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-cd160e886db876254dbbd05ec7e4b2323ddb004f1986f095fce957b6052106b8"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-024657dedb04546f0ab86b926365d29a8a60f2a78ad5de589951dc36745897f5",
+        "start": 0,
+        "end": 871
+      },
+      {
+        "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+        "start": 0,
+        "end": 1259
+      }
+    ]
+  }
+}
+`,output:{verify:{ok:!0,version:"knolo-receipt-bundle-v1",type:"openclaw-knolo-query-v1",receiptId:"qr_f3f68a11baa64741bd4ddd8b",byteSha256:"b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",stateRoot:"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf",principal:"box:reader",redactedCaller:!0,integrity:"record-and-replay",decision:"allow"},cite:{version:"knolo-verified-answer-v1",bundleSha256:"sha256-95293e5621a57bb8d051c3c281991d135422d1c0be512e44bec923d6c89c8907",pack:{byteSha256:"b3dac883b99f0318067179b4cd39bd18194facbbeb29c74f41dd7cf4e0b66f56",stateRoot:"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf"}}}}},revised:{v5:"S05MT1Y1AAAFAAAAgAAAAEtOTE9TQjEAAQAAAAAAAABHDwAAAAAAAG8DAAAAAAAAGza3fcmhH64yzhoQXvQYP8ZMw8kBSLU3cbtTYG1x89BOle9nP9j4h3DxmrZ1ZhX5i2g7nSc7/mE8M+/sAzXw6Z1CH89wqRE6K2PSVro102i/X8CUrOg+HK9CIjjQFZRJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABLU0VHAQEAAMMJAAAAAAAAJRIZVtwK7aeO/8ypP7tS0pHVXyDhXtvuC4ptuqJqpd+CpGVieXRlc1kE63NvdXJjZTogZmFyby9tZXRob2QubWQKbG9jYXRvcjogbGluZXMgMS05CgojIENvbXBhcmluZyBjb3Vyc2VzIMK3IENvbXBhcmFjacOzbiBkZSBjdXJzb3MKUmF0ZUxhYiBjb21wbGV0aW9uIG1ldGhvZCDCtyBtw6l0b2RvIGRlIGZpbmFsaXphY2nDs24gwrcgUkwxCgpVc2Ugb25lIHBpbm5lZCBlZGl0aW9uIHBlciBhbnN3ZXIuIERpdmlkZSBjb21wbGV0ZWQgYnkgZW5yb2xsZWQuIFZlcmlmeSB0aGF0IGNvdXJzZSBjb3VudHMgc3VtIHRvIHRoZSB0ZXJtIHRvdGFscy4gQ29tcGFyZSBUMiB3aXRoIFQxIGluIHBlcmNlbnRhZ2UgcG9pbnRzLiBGb3IgZWFjaCB0ZXJtIGNvbXB1dGUgaXRzIHJhdGUgd2l0aCBUMSBlbnJvbGxtZW50IHNoYXJlcyBoZWxkIGZpeGVkLiBCcmVhayB0aGUgb3ZlcmFsbCBjaGFuZ2UgaW50byB0aGUgY2hhbmdlIGF0IGZpeGVkIHNoYXJlcyBwbHVzIHRoZSByZXNpZHVhbCBmcm9tIHRoZSBjaGFuZ2VkIG1peC4gUmVwb3J0IGEgcmV2ZXJzYWwgb25seSB3aGVuIGJvdGggY291cnNlIHJhdGVzIG1vdmUgc3RyaWN0bHkgYWdhaW5zdCB0aGUgb3ZlcmFsbCBjaGFuZ2UuIElmIGEgc3BsaXQgb3IgYSByYXRlIGlzIHVuYXZhaWxhYmxlLCBhYnN0YWluIGZyb20gdGhlIGNvdXJzZSBjb21wYXJpc29uLiBUaGlzIGlzIGRlc2NyaXB0aXZlLiBUaGUgZGF0YSBjYW5ub3QgZXN0YWJsaXNoIGEgdGVhY2hpbmcgZWZmZWN0LgoKVXNhIHVuYSBzb2xhIHZlcnNpw7NuIGVuIGNhZGEgcmVzcHVlc3RhLiBEaXZpZGUgbGFzIGZpbmFsaXphY2lvbmVzIGVudHJlIGxhcyBpbnNjcmlwY2lvbmVzLiBDb21wcnVlYmEgcXVlIGxvcyBjdXJzb3Mgc3VtZW4gbG9zIHRvdGFsZXMuIENvbXBhcmEgVDIgY29uIFQxIGVuIHB1bnRvcyBwb3JjZW50dWFsZXMuIFVzYSBsYSBkaXN0cmlidWNpw7NuIGRlIFQxIHBhcmEgcG9uZGVyYXIgbGFzIHRhc2FzIGRlIGFtYm9zIHBlcmlvZG9zLiBTZXBhcmEgZWwgY2FtYmlvIGNvbiBwZXNvcyBmaWpvcyBkZWwgY2FtYmlvIHBvciBjb21wb3NpY2nDs24uIFNvbG8gaGF5IGludmVyc2nDs24gc2kgbGFzIGRvcyB0YXNhcyBwb3IgY3Vyc28gY2FtYmlhbiBlbiBzZW50aWRvIGNvbnRyYXJpbyBhbCB0b3RhbC4gU2luIGRlc2dsb3NlIG8gc2luIHVuYSB0YXNhLCBpbmRpY2EgcXVlIGxhIGNvbXBhcmFjacOzbiBwb3IgY3Vyc28gZXMgaW5kZXRlcm1pbmFkYS4gTm8gYXRyaWJ1eWFzIGVsIGNhbWJpbyBhIGxhIGVuc2XDsWFuemEuCgpNZXRob2QgSUQgLyBNw6l0b2RvOiBSTDEuIEFwYWNoZS0yLjAuYmlkeEdzaGEyNTYtY2YyOTg4NzNiMTc0NGY4YTZiMTVmYzU3NzEwNWFjM2MzMmVkZGM5YTNjMGJmMDIxMDc1MGQxNzM5NDE5M2MzZWRraW5kZWNodW5rZG1ldGGjZ2xvY2F0b3JpbGluZXMgMS05ZHBhdGhuZmFyby9tZXRob2QubWRlc2NvcGVlZmlsZXOkZWJ5dGVzWQOkc291cmNlOiBmYXJvL2xlZGdlci5tZApsb2NhdG9yOiBsaW5lcyAxLTE5CgojIENvdXJzZSBsZWRnZXIgwrcgUmVnaXN0cm8gZGUgY3Vyc29zClJhdGVMYWIgY29tcGxldGlvbiBjb3VudHMgwrcgZmluYWxpemFjacOzbiBwb3IgY3Vyc28gwrcgY29ycmVjdGVkIHJlbGVhc2UgwrcgMS4xLjAKCkZhcm8gY29ycmVjdGVkIDQwIGNvdXJzZSBsYWJlbHMgaW4gVDIgZnJvbSBTdHVkaW8gdG8gSW50cm8gYWZ0ZXIgY2hlY2tpbmcgZmluYWwgcm9zdGVycy4gQW1vbmcgdGhvc2UgNDAgZW5yb2xsbWVudHMsIDI5IGNvbXBsZXRlZCBhbmQgMTEgZGlkIG5vdC4gTm8gZW5yb2xsbWVudCBvciBjb21wbGV0aW9uIHdhcyBhZGRlZCBvciByZW1vdmVkLiBUaGlzIGVkaXRpb24gc3VwZXJzZWRlcyBmYXJvLWZpcnN0IGZvciBwcmVzZW50IHJlcG9ydGluZy4KCkZhcm8gY29ycmlnacOzIGVsIGN1cnNvIGRlIDQwIGluc2NyaXBjaW9uZXMgZGVsIHNlZ3VuZG8gcGVyaW9kbyBhbCByZXZpc2FyIGxhcyBsaXN0YXMgZGVmaW5pdGl2YXMuIFBhc2Fyb24gZGUgVGFsbGVyIGEgSW50cm9kdWNjacOzbi4gRGUgZXNhcyA0MCwgMjkgY29tcGxldGFyb24gZWwgY3Vyc28geSAxMSBuby4gTG9zIHRvdGFsZXMgcGVybWFuZWNlbiBpZ3VhbGVzLiBFc3RhIHZlcnNpw7NuIHN1c3RpdHV5ZSBhIGZhcm8tZmlyc3QgcGFyYSBsb3MgaW5mb3JtZXMgYWN0dWFsZXMuCgpgYGBjc3YKdGVybSxjb3Vyc2UsY29tcGxldGVkLGVucm9sbGVkClQxLGludHJvLDcyLDgwClQxLHN0dWRpbywxMCwyMApUMSxhbGwsODIsMTAwClQyLGludHJvLDQ4LDYwClQyLHN0dWRpbywxOSw0MApUMixhbGwsNjcsMTAwCmBgYAoKU291cmNlIElEIC8gRnVlbnRlOiBmYXJvLXJldmlzZWQuIFN5bnRoZXRpYyB0ZWFjaGluZyBkYXRhIMK3IGRhdG9zIGRpZMOhY3RpY29zIGZpY3RpY2lvcy4gQXBhY2hlLTIuMC5iaWR4R3NoYTI1Ni1kMDhlZjk3OWE3ZGIyOGYyMDI1NmYzZmZkYmUxN2Y3NTY3NjdkMzU2Y2Q4Yzc4ZTI1MTE5OWNjOTIxNWUzMDFkZGtpbmRlY2h1bmtkbWV0YaNnbG9jYXRvcmpsaW5lcyAxLTE5ZHBhdGhuZmFyby9sZWRnZXIubWRlc2NvcGVlZmlsZXNLU0VHAgEAABQEAAAAAAAAm/CCvg9Kk8dAolHZ8rXgo8fAFgPU1XVrHDN4PwkTyaeCqmVhY3Rvcmlrbm9sby1ib3hsYWN0b3JDb3VudGVyAWJpZHhHc2hhMjU2LTNkYzc2ZGE5MzY4NGJjMDBkNzczNzM0ZTUwMDhkNmFkNjk4N2FjZGYxNTU5ODZhOGE1MGVhMTNjNGE1MTc5MzNka2luZGxkb2N1bWVudC5wdXRncGFyZW50c4BncGF5bG9hZHhHc2hhMjU2LWNmMjk4ODczYjE3NDRmOGE2YjE1ZmM1NzcxMDVhYzNjMzJlZGRjOWEzYzBiZjAyMTA3NTBkMTczOTQxOTNjM2VqcHJvdmVuYW5jZaFob2JqZWN0SWR4R3NoYTI1Ni1jZjI5ODg3M2IxNzQ0ZjhhNmIxNWZjNTc3MTA1YWMzYzMyZWRkYzlhM2MwYmYwMjEwNzUwZDE3Mzk0MTkzYzNlZnRhcmdldHhHc2hhMjU2LWNmMjk4ODczYjE3NDRmOGE2YjE1ZmM1NzcxMDVhYzNjMzJlZGRjOWEzYzBiZjAyMTA3NTBkMTczOTQxOTNjM2VtdHJhbnNhY3Rpb25JZHhHc2hhMjU2LWM4MWI0ZDU4YjQwZjJlNzAzM2M2MmZiYjAxYzdlODI1MTUxMTE5YTYwODgxMmU2YjgxNjEyY2UwZGZjMTc5M2NndmVyc2lvbgGqZWFjdG9yaWtub2xvLWJveGxhY3RvckNvdW50ZXICYmlkeEdzaGEyNTYtYTRmODdlNzQ2MjJkYmE4MTAwZDAwMzljODE2NmNhZjkyY2IyODgxMzA2MmNiYTMwN2U4YjdjYzM5NzNmOGY1Y2RraW5kbGRvY3VtZW50LnB1dGdwYXJlbnRzgXhHc2hhMjU2LWM4MWI0ZDU4YjQwZjJlNzAzM2M2MmZiYjAxYzdlODI1MTUxMTE5YTYwODgxMmU2YjgxNjEyY2UwZGZjMTc5M2NncGF5bG9hZHhHc2hhMjU2LWQwOGVmOTc5YTdkYjI4ZjIwMjU2ZjNmZmRiZTE3Zjc1Njc2N2QzNTZjZDhjNzhlMjUxMTk5Y2M5MjE1ZTMwMWRqcHJvdmVuYW5jZaFob2JqZWN0SWR4R3NoYTI1Ni1kMDhlZjk3OWE3ZGIyOGYyMDI1NmYzZmZkYmUxN2Y3NTY3NjdkMzU2Y2Q4Yzc4ZTI1MTE5OWNjOTIxNWUzMDFkZnRhcmdldHhHc2hhMjU2LWQwOGVmOTc5YTdkYjI4ZjIwMjU2ZjNmZmRiZTE3Zjc1Njc2N2QzNTZjZDhjNzhlMjUxMTk5Y2M5MjE1ZTMwMWRtdHJhbnNhY3Rpb25JZHhHc2hhMjU2LWM4MWI0ZDU4YjQwZjJlNzAzM2M2MmZiYjAxYzdlODI1MTUxMTE5YTYwODgxMmU2YjgxNjEyY2UwZGZjMTc5M2NndmVyc2lvbgFLU0VHAwEAAD8DAAAAAAAALTnxSCaihbMhjynitiJ1+QqTLl8i/SJCdfIFxQf/J+KtZWFjdG9yaWtub2xvLWJveGlldmVudFJvb3R4R3NoYTI1Ni1kNmQ3YjQyNWE0NWFhNWFhNDQ5Zjg1Y2VhNTQ3ODhjYjEyODA1ZTBjOTc5YzZkOTJjNDNhZGE0MTRjODhhMjlkcmV2ZW50U2VnbWVudERpZ2VzdHhHc2hhMjU2LTliZjA4MmJlMGY0YTkzYzc0MGEyNTFkOWYyYjVlMGEzYzdjMDE2MDNkNGQ1NzU2YjFjMzM3ODNmMDkxM2M5YTdqb2JqZWN0Um9vdHhHc2hhMjU2LWQ0ZGYwYjdkZGZlZjFjMGM4MGZkYTQzZTBhNzE0OTlkNGNhYmFjNzUyMmY4NGNkMThiYTI4ZTRhYzU4ZWFlZjNzb2JqZWN0U2VnbWVudERpZ2VzdHhHc2hhMjU2LTI1MTIxOTU2ZGMwYWVkYTc4ZWZmY2NhOTNmYmI1MmQyOTFkNTVmMjBlMTVlZGJlZTBiOGE2ZGJhYTI2YWE1ZGZncGFyZW50c4BqcG9saWN5Um9vdHhHc2hhMjU2LWY4YTIyYTVmMWNjMzcwMGFmMTUwNTYzNDNiYTgzNzJjODA5MjdmZTVjNjE4YmQ2OWE5ZmZlYjQ2NjA4ZGYzMzZvcnVudGltZUNvbnRyYWN0eEdzaGEyNTYtMjFjMTRjYmY5MTM5YjdjYjMxODZlOTA4MTY2ODY2OGE3ZGFiNzYyZjQ5MGExMWM0YTg2YmVkNWMwZWFkMmNhOGpzY2hlbWFSb290eEdzaGEyNTYtYmFiYWY2NGMxYzBlNjczNDExNTA0YjlkMDE1ZjYyZTcyM2I5MDU4MDM1YjdkNWU1Njc4YmJiMzAxNjNhNWU4NmhzZXF1ZW5jZQFvdHJhbnNhY3Rpb25Sb290eEdzaGEyNTYtNTI2NzQ2ODUzYTRkZjM2NDYyNjBlMzIxNmNjNWU3ZjQwYWJhNTRiYjM4NTE2OGViYzEyMTc1YWI2ZmVhMTliYmd2ZXJzaW9uAWV2aWV3c6FnbGV4aWNhbHhHc2hhMjU2LWFiN2EwMTMxMjliN2ZjMmI4NzNhZmYwNTY5MWU1N2ZlM2Q5MWUwY2U3MmYyNGM5Nzk3NjhhMjE1YTYyMmE1YzQ=",pin:{sha256:"a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",stateRoot:"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9"},en:{receipt:`{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",
+    "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_34915087f24d4199be2c3a72",
+    "createdAt": "2026-12-15T01:08:50.696Z",
+    "imageId": "rates",
+    "byteSha256": "a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",
+    "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",
+    "query": "RateLab completion",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 8,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "ratelab",
+              "phrase": false
+            },
+            {
+              "text": "completion",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-ae1d8ec7726557af53f306b202c715871bb3a749137e19996efbd07535e5158e",
+      "hits": [
+        {
+          "objectId": "sha256-d08ef979a7db28f20256f3ffdbe17f756767d356cd8c78e251199cc9215e301d",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-75740f5126488df696084a88f31533c5f3eef9748b47a51eb305a608bd747703"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-ae1d8ec7726557af53f306b202c715871bb3a749137e19996efbd07535e5158e",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-d08ef979a7db28f20256f3ffdbe17f756767d356cd8c78e251199cc9215e301d",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-763d28a0f5093148a18fddebae46b97ee16894b1fbe126add161431160f16903"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-d08ef979a7db28f20256f3ffdbe17f756767d356cd8c78e251199cc9215e301d",
+        "start": 0,
+        "end": 932
+      },
+      {
+        "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+        "start": 0,
+        "end": 1259
+      }
+    ]
+  }
+}
+`,output:{verify:{ok:!0,version:"knolo-receipt-bundle-v1",type:"openclaw-knolo-query-v1",receiptId:"qr_34915087f24d4199be2c3a72",byteSha256:"a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",stateRoot:"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",principal:"box:reader",redactedCaller:!0,integrity:"record-and-replay",decision:"allow"},cite:{version:"knolo-verified-answer-v1",bundleSha256:"sha256-e156dbd24defd0d53ed84d84d6d9284d4a9766804743e0b8d140d9d6e99b068a",pack:{byteSha256:"a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",stateRoot:"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9"}}}},es:{receipt:`{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",
+    "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_86d75e60ec9e4875b1ba1ce6",
+    "createdAt": "2026-12-15T01:08:52.058Z",
+    "imageId": "rates",
+    "byteSha256": "a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",
+    "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",
+    "query": "RateLab finalización",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 10,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "ratelab",
+              "phrase": false
+            },
+            {
+              "text": "finalización",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-9a2e08a7e4b624ed4295fb7907029599569bdeaa5ffa6ec214a3b919d7a586cc",
+      "hits": [
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d08ef979a7db28f20256f3ffdbe17f756767d356cd8c78e251199cc9215e301d",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-1d7006dc62849cc14978e5268fd12088e1d4dacd3a70bf6c70f057cbd4a84d7c"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-9a2e08a7e4b624ed4295fb7907029599569bdeaa5ffa6ec214a3b919d7a586cc",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d08ef979a7db28f20256f3ffdbe17f756767d356cd8c78e251199cc9215e301d",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-6e43af694755aada9a88d5f8df8a9ad36bc227060ad587c2dfcf048b7c8040da"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+        "start": 0,
+        "end": 1259
+      },
+      {
+        "objectId": "sha256-d08ef979a7db28f20256f3ffdbe17f756767d356cd8c78e251199cc9215e301d",
+        "start": 0,
+        "end": 932
+      }
+    ]
+  }
+}
+`,output:{verify:{ok:!0,version:"knolo-receipt-bundle-v1",type:"openclaw-knolo-query-v1",receiptId:"qr_86d75e60ec9e4875b1ba1ce6",byteSha256:"a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",stateRoot:"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9",principal:"box:reader",redactedCaller:!0,integrity:"record-and-replay",decision:"allow"},cite:{version:"knolo-verified-answer-v1",bundleSha256:"sha256-caac74001d9a5aed613a6881cf03f047bdd23d95fff452e7b62bd3e1f4813f4f",pack:{byteSha256:"a7320068e9a774c04ed5ff74472873c907d9bbed52642d6b09c0937d06af41ec",stateRoot:"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9"}}}}},totals:{v5:"S05MT1Y1AAAFAAAAgAAAAEtOTE9TQjEAAQAAAAAAAAA+DgAAAAAAAG8DAAAAAAAAL1d8lu/c32kNQ+ND400CE6q4wDB16wu8Udb3C6rZyvJ7e7AYrTmR0gwqi6qbohN/sKQmFP7WqhXYge1SsZR0c+LINuTnujoWhwKaEdlXQ29UYk9JysPXtoGrp3VwhL9sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABLU0VHAQEAALoIAAAAAAAAA0WcVKd1Jxg7o0swcPM93LYs+Yyu7cWOnYqNj7ii8QKCpGVieXRlc1kE63NvdXJjZTogZmFyby9tZXRob2QubWQKbG9jYXRvcjogbGluZXMgMS05CgojIENvbXBhcmluZyBjb3Vyc2VzIMK3IENvbXBhcmFjacOzbiBkZSBjdXJzb3MKUmF0ZUxhYiBjb21wbGV0aW9uIG1ldGhvZCDCtyBtw6l0b2RvIGRlIGZpbmFsaXphY2nDs24gwrcgUkwxCgpVc2Ugb25lIHBpbm5lZCBlZGl0aW9uIHBlciBhbnN3ZXIuIERpdmlkZSBjb21wbGV0ZWQgYnkgZW5yb2xsZWQuIFZlcmlmeSB0aGF0IGNvdXJzZSBjb3VudHMgc3VtIHRvIHRoZSB0ZXJtIHRvdGFscy4gQ29tcGFyZSBUMiB3aXRoIFQxIGluIHBlcmNlbnRhZ2UgcG9pbnRzLiBGb3IgZWFjaCB0ZXJtIGNvbXB1dGUgaXRzIHJhdGUgd2l0aCBUMSBlbnJvbGxtZW50IHNoYXJlcyBoZWxkIGZpeGVkLiBCcmVhayB0aGUgb3ZlcmFsbCBjaGFuZ2UgaW50byB0aGUgY2hhbmdlIGF0IGZpeGVkIHNoYXJlcyBwbHVzIHRoZSByZXNpZHVhbCBmcm9tIHRoZSBjaGFuZ2VkIG1peC4gUmVwb3J0IGEgcmV2ZXJzYWwgb25seSB3aGVuIGJvdGggY291cnNlIHJhdGVzIG1vdmUgc3RyaWN0bHkgYWdhaW5zdCB0aGUgb3ZlcmFsbCBjaGFuZ2UuIElmIGEgc3BsaXQgb3IgYSByYXRlIGlzIHVuYXZhaWxhYmxlLCBhYnN0YWluIGZyb20gdGhlIGNvdXJzZSBjb21wYXJpc29uLiBUaGlzIGlzIGRlc2NyaXB0aXZlLiBUaGUgZGF0YSBjYW5ub3QgZXN0YWJsaXNoIGEgdGVhY2hpbmcgZWZmZWN0LgoKVXNhIHVuYSBzb2xhIHZlcnNpw7NuIGVuIGNhZGEgcmVzcHVlc3RhLiBEaXZpZGUgbGFzIGZpbmFsaXphY2lvbmVzIGVudHJlIGxhcyBpbnNjcmlwY2lvbmVzLiBDb21wcnVlYmEgcXVlIGxvcyBjdXJzb3Mgc3VtZW4gbG9zIHRvdGFsZXMuIENvbXBhcmEgVDIgY29uIFQxIGVuIHB1bnRvcyBwb3JjZW50dWFsZXMuIFVzYSBsYSBkaXN0cmlidWNpw7NuIGRlIFQxIHBhcmEgcG9uZGVyYXIgbGFzIHRhc2FzIGRlIGFtYm9zIHBlcmlvZG9zLiBTZXBhcmEgZWwgY2FtYmlvIGNvbiBwZXNvcyBmaWpvcyBkZWwgY2FtYmlvIHBvciBjb21wb3NpY2nDs24uIFNvbG8gaGF5IGludmVyc2nDs24gc2kgbGFzIGRvcyB0YXNhcyBwb3IgY3Vyc28gY2FtYmlhbiBlbiBzZW50aWRvIGNvbnRyYXJpbyBhbCB0b3RhbC4gU2luIGRlc2dsb3NlIG8gc2luIHVuYSB0YXNhLCBpbmRpY2EgcXVlIGxhIGNvbXBhcmFjacOzbiBwb3IgY3Vyc28gZXMgaW5kZXRlcm1pbmFkYS4gTm8gYXRyaWJ1eWFzIGVsIGNhbWJpbyBhIGxhIGVuc2XDsWFuemEuCgpNZXRob2QgSUQgLyBNw6l0b2RvOiBSTDEuIEFwYWNoZS0yLjAuYmlkeEdzaGEyNTYtY2YyOTg4NzNiMTc0NGY4YTZiMTVmYzU3NzEwNWFjM2MzMmVkZGM5YTNjMGJmMDIxMDc1MGQxNzM5NDE5M2MzZWRraW5kZWNodW5rZG1ldGGjZ2xvY2F0b3JpbGluZXMgMS05ZHBhdGhuZmFyby9tZXRob2QubWRlc2NvcGVlZmlsZXOkZWJ5dGVzWQKbc291cmNlOiBmYXJvL2xlZGdlci5tZApsb2NhdG9yOiBsaW5lcyAxLTE1CgojIENvdXJzZSBsZWRnZXIgwrcgUmVnaXN0cm8gZGUgY3Vyc29zClJhdGVMYWIgY29tcGxldGlvbiBjb3VudHMgwrcgZmluYWxpemFjacOzbiBwb3IgY3Vyc28gwrcgdG90YWxzIGV4dHJhY3QgwrcgMS4wLjAKCk9ubHkgdGhlIHR3byB0ZXJtIHRvdGFscyBhcmUgYXZhaWxhYmxlIGZvciBGYXJvLiBObyBjb3Vyc2Ugc3BsaXQgaXMgYXZhaWxhYmxlLiBBIG1pc3Npbmcgcm93IGhhcyBubyBrbm93biBkZW5vbWluYXRvci4gUmVzdHJpY3QgdGhlIGFuc3dlciB0byBjaGFuZ2VzIGluIHRoZSBjb21iaW5lZCByYXRlLgoKRmFybyBzb2xvIHB1YmxpY8OzIGxvcyB0b3RhbGVzIGRlIGFtYm9zIHBlcmlvZG9zIGVuIGVzdGUgZXh0cmFjdG8uIFNlIGRlc2Nvbm9jZSBlbCBkZW5vbWluYWRvciBkZSBjYWRhIGN1cnNvLiBMaW1pdGEgdHUgcmVzcHVlc3RhIGFsIGNhbWJpbyBkZSBsYSB0YXNhIGdsb2JhbC4KCmBgYGNzdgp0ZXJtLGNvdXJzZSxjb21wbGV0ZWQsZW5yb2xsZWQKVDEsYWxsLDgyLDEwMApUMixhbGwsNjcsMTAwCmBgYAoKU291cmNlIElEIC8gRnVlbnRlOiBmYXJvLXRvdGFscy4gU3ludGhldGljIHRlYWNoaW5nIGRhdGEgwrcgZGF0b3MgZGlkw6FjdGljb3MgZmljdGljaW9zLiBBcGFjaGUtMi4wLmJpZHhHc2hhMjU2LWUzZGYxZmMzMWU0ZTZmMmE2NDM0OTRiZTJmNTM2Y2Q2NmM3YjhiZGQ3ZGJiOGU2MTY3MjRjYzM3MWMwMThlYjRka2luZGVjaHVua2RtZXRho2dsb2NhdG9yamxpbmVzIDEtMTVkcGF0aG5mYXJvL2xlZGdlci5tZGVzY29wZWVmaWxlc0tTRUcCAQAAFAQAAAAAAADAAigJBcVbIrSgnvVo8bmG6DjhFKm44Z2R/qc/1cnjYIKqZWFjdG9yaWtub2xvLWJveGxhY3RvckNvdW50ZXIBYmlkeEdzaGEyNTYtNDMyZDBkZGQ3YTk4OTliM2E4YjE3OWEwYjdlM2MzOWY0NjJmMTA5MDYyOGJlODc5ODAxMjk1ZjA1ZDZmZDg5ZGRraW5kbGRvY3VtZW50LnB1dGdwYXJlbnRzgGdwYXlsb2FkeEdzaGEyNTYtY2YyOTg4NzNiMTc0NGY4YTZiMTVmYzU3NzEwNWFjM2MzMmVkZGM5YTNjMGJmMDIxMDc1MGQxNzM5NDE5M2MzZWpwcm92ZW5hbmNloWhvYmplY3RJZHhHc2hhMjU2LWNmMjk4ODczYjE3NDRmOGE2YjE1ZmM1NzcxMDVhYzNjMzJlZGRjOWEzYzBiZjAyMTA3NTBkMTczOTQxOTNjM2VmdGFyZ2V0eEdzaGEyNTYtY2YyOTg4NzNiMTc0NGY4YTZiMTVmYzU3NzEwNWFjM2MzMmVkZGM5YTNjMGJmMDIxMDc1MGQxNzM5NDE5M2MzZW10cmFuc2FjdGlvbklkeEdzaGEyNTYtZjU0NDZhYWU1OGU3NTcyMDc3M2NhYjAzOTBhOWIyYzdlMmY5NzAxMDI0MDk2ZGRmYzM5NThmMDMxMzZlY2E0M2d2ZXJzaW9uAaplYWN0b3Jpa25vbG8tYm94bGFjdG9yQ291bnRlcgJiaWR4R3NoYTI1Ni1iZjFkZWVhMjYzNzgyY2U4MTRjMWM4YjA3Y2VjOWRiNDA5OGM2MmE3NGVmYmEyNzNkNGEzZjVjZjMzMzcxOGJlZGtpbmRsZG9jdW1lbnQucHV0Z3BhcmVudHOBeEdzaGEyNTYtZjU0NDZhYWU1OGU3NTcyMDc3M2NhYjAzOTBhOWIyYzdlMmY5NzAxMDI0MDk2ZGRmYzM5NThmMDMxMzZlY2E0M2dwYXlsb2FkeEdzaGEyNTYtZTNkZjFmYzMxZTRlNmYyYTY0MzQ5NGJlMmY1MzZjZDY2YzdiOGJkZDdkYmI4ZTYxNjcyNGNjMzcxYzAxOGViNGpwcm92ZW5hbmNloWhvYmplY3RJZHhHc2hhMjU2LWUzZGYxZmMzMWU0ZTZmMmE2NDM0OTRiZTJmNTM2Y2Q2NmM3YjhiZGQ3ZGJiOGU2MTY3MjRjYzM3MWMwMThlYjRmdGFyZ2V0eEdzaGEyNTYtZTNkZjFmYzMxZTRlNmYyYTY0MzQ5NGJlMmY1MzZjZDY2YzdiOGJkZDdkYmI4ZTYxNjcyNGNjMzcxYzAxOGViNG10cmFuc2FjdGlvbklkeEdzaGEyNTYtZjU0NDZhYWU1OGU3NTcyMDc3M2NhYjAzOTBhOWIyYzdlMmY5NzAxMDI0MDk2ZGRmYzM5NThmMDMxMzZlY2E0M2d2ZXJzaW9uAUtTRUcDAQAAPwMAAAAAAACoYdmGHwVSUI/Nf3Jho8sLbBhDVK08MX5jGT9lvazEdq1lYWN0b3Jpa25vbG8tYm94aWV2ZW50Um9vdHhHc2hhMjU2LWE2ZjdjZDIxYzMzZmNiNzQzZjk1OWRhMDM4YzliN2NlZTk1MTZlOGJkYTE4OTEwYjdhNTRjNzE1ZWQxNzMwZWVyZXZlbnRTZWdtZW50RGlnZXN0eEdzaGEyNTYtYzAwMjI4MDkwNWM1NWIyMmI0YTA5ZWY1NjhmMWI5ODZlODM4ZTExNGE5YjhlMTlkOTFmZWE3M2ZkNWM5ZTM2MGpvYmplY3RSb290eEdzaGEyNTYtOTJiMGM0Njk2NTZhZGY5NzEzNTBmODJlMmQ2NzFjOGNhMmYwNWY0MWM4Y2MzMGI4MWU0NDY3M2UwNzdhN2YxMHNvYmplY3RTZWdtZW50RGlnZXN0eEdzaGEyNTYtMDM0NTljNTRhNzc1MjcxODNiYTM0YjMwNzBmMzNkZGNiNjJjZjk4Y2FlZWRjNThlOWQ4YThkOGZiOGEyZjEwMmdwYXJlbnRzgGpwb2xpY3lSb290eEdzaGEyNTYtZjhhMjJhNWYxY2MzNzAwYWYxNTA1NjM0M2JhODM3MmM4MDkyN2ZlNWM2MThiZDY5YTlmZmViNDY2MDhkZjMzNm9ydW50aW1lQ29udHJhY3R4R3NoYTI1Ni0yMWMxNGNiZjkxMzliN2NiMzE4NmU5MDgxNjY4NjY4YTdkYWI3NjJmNDkwYTExYzRhODZiZWQ1YzBlYWQyY2E4anNjaGVtYVJvb3R4R3NoYTI1Ni1iYWJhZjY0YzFjMGU2NzM0MTE1MDRiOWQwMTVmNjJlNzIzYjkwNTgwMzViN2Q1ZTU2NzhiYmIzMDE2M2E1ZTg2aHNlcXVlbmNlAW90cmFuc2FjdGlvblJvb3R4R3NoYTI1Ni03YmVlYTc4ZGY2N2E2ZDJkNzFiMTllMWZjNWE1YTg2ZmEwZWY5NTE0YTU0NTk4NTRlNzA4ZDYxZWE1MzdjYmJkZ3ZlcnNpb24BZXZpZXdzoWdsZXhpY2FseEdzaGEyNTYtNTBkYzc5ZGJhZTljMTgxMjc3ZTYwY2ZjYWZmMTQ4YjAxM2M3N2VkMTQwNjQzZmMxNTE2MGMyMTQxZDk4NTY1Mw==",pin:{sha256:"0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",stateRoot:"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473"},en:{receipt:`{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",
+    "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_9165db4158ed4c5dad40edcb",
+    "createdAt": "2026-12-15T01:08:54.214Z",
+    "imageId": "rates",
+    "byteSha256": "0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",
+    "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",
+    "query": "RateLab completion",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 6,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "ratelab",
+              "phrase": false
+            },
+            {
+              "text": "completion",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-ae1d8ec7726557af53f306b202c715871bb3a749137e19996efbd07535e5158e",
+      "hits": [
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e3df1fc31e4e6f2a643494be2f536cd66c7b8bdd7dbb8e616724cc371c018eb4",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-bb66940821429674328eaab8c26712e6c27de702bb642bb0990ebb7d69935d61"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-ae1d8ec7726557af53f306b202c715871bb3a749137e19996efbd07535e5158e",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e3df1fc31e4e6f2a643494be2f536cd66c7b8bdd7dbb8e616724cc371c018eb4",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-9521218edfe358d88b8cf883b2fa1e18d644382f4a058335e0f20c9c44d861be"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+        "start": 0,
+        "end": 1259
+      },
+      {
+        "objectId": "sha256-e3df1fc31e4e6f2a643494be2f536cd66c7b8bdd7dbb8e616724cc371c018eb4",
+        "start": 0,
+        "end": 667
+      }
+    ]
+  }
+}
+`,output:{verify:{ok:!0,version:"knolo-receipt-bundle-v1",type:"openclaw-knolo-query-v1",receiptId:"qr_9165db4158ed4c5dad40edcb",byteSha256:"0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",stateRoot:"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",principal:"box:reader",redactedCaller:!0,integrity:"record-and-replay",decision:"allow"},cite:{version:"knolo-verified-answer-v1",bundleSha256:"sha256-a9622485d5803c6080b5454bf11a00085611e6ab601dac862aaa534605da1980",pack:{byteSha256:"0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",stateRoot:"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473"}}}},es:{receipt:`{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",
+    "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_287acd70207748fd96f8f895",
+    "createdAt": "2026-12-15T01:08:55.549Z",
+    "imageId": "rates",
+    "byteSha256": "0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",
+    "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",
+    "query": "RateLab finalización",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 7,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "ratelab",
+              "phrase": false
+            },
+            {
+              "text": "finalización",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-9a2e08a7e4b624ed4295fb7907029599569bdeaa5ffa6ec214a3b919d7a586cc",
+      "hits": [
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e3df1fc31e4e6f2a643494be2f536cd66c7b8bdd7dbb8e616724cc371c018eb4",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-aba220bc31f9bff688f3f7b44e2d78b96cc200c5700194edfb1b07e39676589e"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-9a2e08a7e4b624ed4295fb7907029599569bdeaa5ffa6ec214a3b919d7a586cc",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e3df1fc31e4e6f2a643494be2f536cd66c7b8bdd7dbb8e616724cc371c018eb4",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-229a2e7b9bfad0b9de95312ea3d6907da50d0ed3a451796c64b16f1421c32291"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-cf298873b1744f8a6b15fc577105ac3c32eddc9a3c0bf0210750d17394193c3e",
+        "start": 0,
+        "end": 1259
+      },
+      {
+        "objectId": "sha256-e3df1fc31e4e6f2a643494be2f536cd66c7b8bdd7dbb8e616724cc371c018eb4",
+        "start": 0,
+        "end": 667
+      }
+    ]
+  }
+}
+`,output:{verify:{ok:!0,version:"knolo-receipt-bundle-v1",type:"openclaw-knolo-query-v1",receiptId:"qr_287acd70207748fd96f8f895",byteSha256:"0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",stateRoot:"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473",principal:"box:reader",redactedCaller:!0,integrity:"record-and-replay",decision:"allow"},cite:{version:"knolo-verified-answer-v1",bundleSha256:"sha256-6b68e4341802fe14368c941e2d85e77d3f9718b73ef65ca3cdcbcc98b30322fd",pack:{byteSha256:"0f86aea2f3857f92645df68b257329447e22cb55f5f1ad79eea2fbdad9bae28e",stateRoot:"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473"}}}}}}}});function Q(){try{return new TextDecoder}catch{return{decode:e=>{let t="";for(let n=0;n<e.length;){let r=e[n++];if(r<128)t+=String.fromCharCode(r);else if((r&224)===192){let o=e[n++]&63,i=(r&31)<<6|o;t+=String.fromCharCode(i)}else if((r&240)===224){let o=e[n++]&63,i=e[n++]&63,a=(r&15)<<12|o<<6|i;t+=String.fromCharCode(a)}else{let o=e[n++]&63,i=e[n++]&63,a=e[n++]&63,c=(r&7)<<18|o<<12|i<<6|a;c-=65536,t+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return t}}}}function O(){try{return new TextEncoder}catch{return{encode:e=>{let t=[];for(let n=0;n<e.length;n++){let r=e.charCodeAt(n);if(r>=55296&&r<=56319&&n+1<e.length){let o=e.charCodeAt(++n);r=65536+(r-55296<<10)+(o-56320)}r<128?t.push(r):r<2048?t.push(192|r>>6,128|r&63):r<65536?t.push(224|r>>12,128|r>>6&63,128|r&63):t.push(240|r>>18,128|r>>12&63,128|r>>6&63,128|r&63)}return new Uint8Array(t)}}}}var se=ne(()=>{y()});function ie(e){let t=e.length*8,n=e.length+9+63>>6<<6,r=new Uint8Array(n);r.set(e),r[e.length]=128;let o=new DataView(r.buffer);o.setUint32(n-4,t>>>0,!1),o.setUint32(n-8,Math.floor(t/4294967296)>>>0,!1);let i=1779033703,a=3144134277,c=1013904242,s=2773480762,l=1359893119,d=2600822924,f=528734635,u=1541459225,h=new Uint32Array(64);for(let g=0;g<r.length;g+=64){for(let I=0;I<16;I++)h[I]=o.getUint32(g+I*4,!1);for(let I=16;I<64;I++){let K=H(h[I-15],7)^H(h[I-15],18)^h[I-15]>>>3,_=H(h[I-2],17)^H(h[I-2],19)^h[I-2]>>>10;h[I]=h[I-16]+K+h[I-7]+_>>>0}let E=i,m=a,V=c,b=s,p=l,v=d,R=f,Z=u;for(let I=0;I<64;I++){let K=H(p,6)^H(p,11)^H(p,25),_=p&v^~p&R,q=Z+K+_+er[I]+h[I]>>>0,dt=H(E,2)^H(E,13)^H(E,22),P=E&m^E&V^m&V,Ne=dt+P>>>0;Z=R,R=v,v=p,p=b+q>>>0,b=V,V=m,m=E,E=q+Ne>>>0}i=i+E>>>0,a=a+m>>>0,c=c+V>>>0,s=s+b>>>0,l=l+p>>>0,d=d+v>>>0,f=f+R>>>0,u=u+Z>>>0}return[i,a,c,s,l,d,f,u].map(g=>g.toString(16).padStart(8,"0")).join("")}var er,H,ze=ne(()=>{y();er=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]),H=(e,t)=>e>>>t|e<<32-t});function A(e){let t=[];return Se(e,t),Uint8Array.from(t)}function x(e,t){return`${Ve}${ie(tr(O().encode(`knolo:${e}:v1\0`),t))}`}function le(e){if(!e.startsWith(Ve)||e.length!==Ve.length+64)throw new Error(`Invalid digest: ${e}`);let t=e.slice(Ve.length),n=new Uint8Array(32);for(let r=0;r<n.length;r++){let o=Number.parseInt(t.slice(r*2,r*2+2),16);if(!Number.isInteger(o))throw new Error(`Invalid digest: ${e}`);n[r]=o}return n}function Se(e,t){if(e===null){t.push(246);return}if(typeof e=="boolean"){t.push(e?245:244);return}if(typeof e=="string"){let r=O().encode(e);de(3,r.length,t),Ct(t,r);return}if(e instanceof Uint8Array){de(2,e.length,t),Ct(t,e);return}if(typeof e=="number"||typeof e=="bigint"){if(typeof e=="number"&&!Number.isSafeInteger(e))throw new Error("V5 CBOR numbers must be safe integers.");let r=typeof e=="number"?BigInt(e):e;r>=0n?de(0,r,t):de(1,-1n-r,t);return}if(Array.isArray(e)){de(4,e.length,t);for(let r of e)Se(r,t);return}let n=Object.entries(e).sort(([r],[o])=>ut(r,o));de(5,n.length,t);for(let[r,o]of n)Se(r,t),Se(o,t)}function Ct(e,t){for(let n=0;n<t.length;n++)e.push(t[n])}function de(e,t,n){let r=BigInt(t);if(r<24n)n.push(e<<5|Number(r));else if(r<=0xffn)n.push(e<<5|24,Number(r));else if(r<=0xffffn)n.push(e<<5|25,Number(r>>8n),Number(r&0xffn));else if(r<=0xffffffffn)n.push(e<<5|26,Number(r>>24n&0xffn),Number(r>>16n&0xffn),Number(r>>8n&0xffn),Number(r&0xffn));else{n.push(e<<5|27);for(let o=56n;o>=0n;o-=8n)n.push(Number(r>>o&0xffn))}}function ut(e,t){let n=O().encode(e),r=O().encode(t);for(let o=0;o<Math.min(n.length,r.length);o++)if(n[o]!==r[o])return n[o]-r[o];return n.length-r.length}function B(e){let t=new ft(e),n=t.read();if(!t.done)throw new Error("Trailing bytes in V5 CBOR payload.");if(!nr(A(n),e))throw new Error("Non-canonical V5 CBOR payload.");return n}function Fe(e){return B(e)}function Re(e){return`${Ve}${Array.from(e,t=>t.toString(16).padStart(2,"0")).join("")}`}function tr(e,t){let n=new Uint8Array(e.length+t.length);return n.set(e),n.set(t,e.length),n}function nr(e,t){return e.length===t.length&&e.every((n,r)=>n===t[r])}var Ve,ft,re=ne(()=>{y();ze();se();Ve="sha256-";ft=class{constructor(t){this.bytes=t,this.offset=0}get done(){return this.offset===this.bytes.length}read(){let t=this.readByte(),n=t>>5,r=t&31;if(n===0)return this.readLength(r);if(n===1)return-1n-this.readLength(r);if(n===2)return this.readBytes(this.readLength(r));if(n===3)return Q().decode(this.readBytes(this.readLength(r)));if(n===4){let o=this.readCollectionLength(r,1),i=[];for(let a=0;a<o;a++)i.push(this.read());return i}if(n===5){let o=this.readCollectionLength(r,2),i={};for(let a=0;a<o;a++){let c=this.read();if(typeof c!="string")throw new Error("V5 CBOR map key must be text.");if(Object.prototype.hasOwnProperty.call(i,c))throw new Error("Duplicate V5 CBOR map key.");Object.defineProperty(i,c,{value:this.read(),enumerable:!0,writable:!0,configurable:!0})}return i}if(n===7&&r===20)return!1;if(n===7&&r===21)return!0;if(n===7&&r===22)return null;throw new Error("Unsupported V5 CBOR value.")}readCollectionLength(t,n){let r=this.readLength(t);if(r>BigInt(Math.floor((this.bytes.length-this.offset)/n)))throw new Error("Truncated V5 CBOR collection.");return Number(r)}readByte(){if(this.offset>=this.bytes.length)throw new Error("Truncated V5 CBOR value.");return this.bytes[this.offset++]}readLength(t){if(t<24)return BigInt(t);if(t===24)return BigInt(this.readByte());if(t===25)return BigInt(this.readByte()*256+this.readByte());if(t===26)return BigInt(this.readByte()*16777216+this.readByte()*65536+this.readByte()*256+this.readByte());if(t===27){let n=0n;for(let r=0;r<8;r++)n=n<<8n|BigInt(this.readByte());return n}throw new Error("Indefinite-length V5 CBOR is not allowed.")}readBytes(t){if(t>BigInt(this.bytes.length-this.offset))throw new Error("Truncated V5 CBOR byte string.");let n=Number(t),r=this.bytes.slice(this.offset,this.offset+n);return this.offset+=n,r}}});function ht(e){if(typeof e=="number"){if(!Number.isSafeInteger(e)||e<0)throw new RangeError("VQF integer must be an unsigned safe integer.");e=BigInt(e)}if(typeof e!="bigint"||e<0n||e>rr)throw new RangeError("VQF integer exceeds the unsigned 64-bit range.");return e}function Lt(e,t){let n=ht(e);do{let r=Number(n&0x7fn);n>>=7n,t.push(n===0n?r:r|128)}while(n!==0n)}function bt(e,t){if(!Number.isSafeInteger(t)||t<0||t>e.length)throw new RangeError("Invalid VQF varint offset.");let n=0n;for(let r=0;r<10;r++){if(t+r>=e.length)throw new Error("Truncated VQF varint.");let o=e[t+r];if(r===9&&o>1)throw new RangeError("VQF varint exceeds the unsigned 64-bit range.");if(n|=BigInt(o&127)<<BigInt(7*r),(o&128)===0){if(r>0&&o===0)throw new Error("Non-canonical VQF varint.");return{value:n,nextOffset:t+r+1}}}throw new RangeError("VQF varint exceeds the unsigned 64-bit range.")}function Xt(e,t=Number.MAX_SAFE_INTEGER){if(!Number.isSafeInteger(t)||t<0)throw new RangeError("Invalid VQF numeric bound.");if(e<0n||e>BigInt(t))throw new RangeError("VQF integer exceeds the numeric bound.");return Number(e)}var rr,mt=ne(()=>{y();rr=(1n<<64n)-1n});function G(e){if(!Number.isSafeInteger(e)||e<0||e>Oe)throw new RangeError("Invalid VQF byte buffer limit.")}var Oe,j,$=ne(()=>{y();mt();Oe=512*1024*1024;j=class{constructor(t,n=Oe){if(this.bytes=t,this.cursor=0,G(n),t.length>n)throw new RangeError("VQF input exceeds the byte buffer limit.");this.view=new DataView(t.buffer,t.byteOffset,t.byteLength)}get offset(){return this.cursor}get remaining(){return this.bytes.length-this.cursor}require(t){if(!Number.isSafeInteger(t)||t<0||t>this.remaining)throw new RangeError("Invalid or truncated VQF byte range.")}readByte(){return this.require(1),this.bytes[this.cursor++]}readBytes(t){this.require(t);let n=Uint8Array.from(this.bytes.subarray(this.cursor,this.cursor+t));return this.cursor+=t,n}readUint16LE(){this.require(2);let t=this.view.getUint16(this.cursor,!0);return this.cursor+=2,t}readUint32LE(){this.require(4);let t=this.view.getUint32(this.cursor,!0);return this.cursor+=4,t}readUint64LE(){this.require(8);let t=this.view.getBigUint64(this.cursor,!0);return this.cursor+=8,t}readUVarint(){let t=bt(this.bytes,this.cursor);return this.cursor=t.nextOffset,t.value}readUVarintNumber(t=Number.MAX_SAFE_INTEGER){let n=bt(this.bytes,this.cursor),r=Xt(n.value,t);return this.cursor=n.nextOffset,r}assertFinished(){if(this.remaining!==0)throw new Error("Trailing VQF bytes.")}}});var U,fe=ne(()=>{y();mt();$();U=class{constructor(t=Oe){this.maxBytes=t,this.cursor=0,G(t),this.bytes=new Uint8Array(Math.min(64,t))}get length(){return this.cursor}reserve(t){if(t>this.maxBytes-this.cursor)throw new RangeError("VQF output exceeds the byte buffer limit.");let n=this.cursor+t;if(n<=this.bytes.length)return;let r=new Uint8Array(Math.min(this.maxBytes,Math.max(n,this.bytes.length*2)));r.set(this.bytes),this.bytes=r}checkInteger(t,n){if(!Number.isSafeInteger(t)||t<0||t>n)throw new RangeError("Invalid VQF fixed-width unsigned integer.")}writeByte(t){this.checkInteger(t,255),this.reserve(1),this.bytes[this.cursor++]=t}writeBytes(t){this.reserve(t.length),this.bytes.set(t,this.cursor),this.cursor+=t.length}writeUint16LE(t){this.checkInteger(t,65535),this.reserve(2),new DataView(this.bytes.buffer).setUint16(this.cursor,t,!0),this.cursor+=2}writeUint32LE(t){this.checkInteger(t,4294967295),this.reserve(4),new DataView(this.bytes.buffer).setUint32(this.cursor,t,!0),this.cursor+=4}writeUint64LE(t){let n=ht(t);this.reserve(8),new DataView(this.bytes.buffer).setBigUint64(this.cursor,n,!0),this.cursor+=8}writeUVarint(t){let n=[];Lt(t,n),this.reserve(n.length),this.bytes.set(n,this.cursor),this.cursor+=n.length}finish(){return this.bytes.slice(0,this.cursor)}}});function T(e={}){let t=e.maxEntries??1e6,n=e.maxBytes??64*1024*1024;if(G(n),!Number.isSafeInteger(t)||t<0||t>1e6)throw new RangeError("Invalid VQF table entry limit.");return{maxEntries:t,maxBytes:n}}function k(e,t){for(let n=0;n<Math.min(e.length,t.length);n++)if(e[n]!==t[n])return e[n]-t[n];return e.length-t.length}function D(e){let t=1;for(;e>=128;)e=Math.floor(e/128),t++;return t}function ue(e,t){if(!Number.isSafeInteger(e)||e<0||e>=t)throw new RangeError("Invalid VQF table ordinal.")}function W(e,t){if(typeof e!="string")throw new Error("Expected VQF string.");let n=0;for(let r=0;r<e.length;r++){let o=e.charCodeAt(r);if(o>=55296&&o<=56319){let i=e.charCodeAt(++r);if(!(i>=56320&&i<=57343))throw new Error("Invalid VQF Unicode scalar.");n+=4}else{if(o>=56320&&o<=57343)throw new Error("Invalid VQF Unicode scalar.");n+=o<128?1:o<2048?2:3}if(n>t)throw new RangeError("VQF strings exceed the byte limit.")}return O().encode(e)}function gt(e){let t=new Uint8Array(e.length+1);t[0]=97,t.set(e,1);let n=Q().decode(t).slice(1);if(k(W(n,e.length),e)!==0)throw new Error("Invalid VQF UTF-8 encoding.");return n}var ae=ne(()=>{y();$();se()});y();y();y();y();re();se();y();re();$();y();re();$();fe();y();$();fe();ae();function Kt(e){if(typeof e!="string"||e.length!==71||!/^sha256-[0-9a-f]{64}$/.test(e))throw new Error("Invalid canonical VQF SHA-256 digest.");return Uint8Array.from({length:32},(t,n)=>Number.parseInt(e.slice(7+n*2,9+n*2),16))}var z=class e{constructor(t){this.raw=t}get count(){return this.raw.length/32}get digests(){return this.raw.slice()}static build(t,n={}){let r=T(n),o=new Map,i=0;for(let s of t){if(++i>r.maxEntries)throw new RangeError("VQF digest input exceeds the entry limit.");let l=Kt(s);if(!o.has(s)){let d=o.size+1;if(D(d)+d*32>r.maxBytes)throw new RangeError("VQF digest table exceeds the byte limit.");o.set(s,l)}}let a=[...o.values()].sort(k);if(D(a.length)+a.length*32>r.maxBytes)throw new RangeError("VQF digest table exceeds the byte limit.");let c=new Uint8Array(a.length*32);return a.forEach((s,l)=>c.set(s,l*32)),new e(c)}static decode(t,n={}){let r=T(n),o=new j(t,r.maxBytes),i=o.readUVarintNumber(r.maxEntries);if(i*32!==o.remaining)throw new Error("Invalid VQF digest table length.");let a=o.readBytes(i*32);for(let c=1;c<i;c++)if(k(a.subarray((c-1)*32,c*32),a.subarray(c*32,(c+1)*32))>=0)throw new Error("VQF digest table is not strictly sorted.");return o.assertFinished(),new e(a)}encode(){let t=new U(D(this.count)+this.raw.length);return t.writeUVarint(this.count),t.writeBytes(this.raw),t.finish()}digestAt(t){return ue(t,this.count),`sha256-${Array.from(this.raw.subarray(t*32,(t+1)*32),n=>n.toString(16).padStart(2,"0")).join("")}`}ordinalOf(t){let n=Kt(t),r=0,o=this.count;for(;r<o;){let i=Math.floor((r+o)/2),a=k(this.raw.subarray(i*32,(i+1)*32),n);if(a===0)return i;a<0?r=i+1:o=i}throw new Error("Digest is absent from VQF table.")}};y();$();fe();ae();var C=class e{constructor(t,n,r){this.values=t,this.encoded=n,this.maxBytes=r,this.ordinals=new Map(t.map((o,i)=>[o,i]))}get count(){return this.values.length}get strings(){return[...this.values]}static build(t,n={}){let r=T(n),o=new Map,i=0,a=0;for(let d of t){if(++i>r.maxEntries)throw new RangeError("VQF string input exceeds the entry limit.");let f=W(d,r.maxBytes-a);a+=f.length;let u=o.get(d);u?u.count++:o.set(d,{value:d,bytes:f,count:1})}let c=[],s=[],l=1;for(let d of[...o.values()].sort((f,u)=>k(f.bytes,u.bytes))){let f=D(d.bytes.length)+d.bytes.length,u=D(c.length+1)-D(c.length);if(!(d.count*(1+f-(1+D(c.length)))-f-u<=0)){if(l+=f+u,l>r.maxBytes)throw new RangeError("VQF string table exceeds the byte limit.");c.push(d.value),s.push(d.bytes)}}if(l>r.maxBytes)throw new RangeError("VQF string table exceeds the byte limit.");return new e(c,s,r.maxBytes)}static decode(t,n={}){let r=T(n),o=new j(t,r.maxBytes),i=o.readUVarintNumber(r.maxEntries);if(i>o.remaining)throw new Error("Truncated VQF string table.");let a=[],c=[];for(let s=0;s<i;s++){let l=o.readUVarintNumber(o.remaining),d=o.readBytes(l);if(s>0&&k(c[s-1],d)>=0)throw new Error("VQF string table is not strictly sorted.");a.push(gt(d)),c.push(d)}return o.assertFinished(),new e(a,c,r.maxBytes)}encode(){let t=new U(this.maxBytes);t.writeUVarint(this.count);for(let n of this.encoded)t.writeUVarint(n.length),t.writeBytes(n);return t.finish()}stringAt(t){return ue(t,this.count),this.values[t]}ordinalOf(t){return this.ordinals.get(t)}encodeValue(t){let n=new U(this.maxBytes);return this.writeValue(t,n),n.finish()}writeValue(t,n){let r=this.ordinalOf(t),o=W(t,this.maxBytes);r!==void 0&&1+D(r)<1+D(o.length)+o.length?(n.writeByte(1),n.writeUVarint(r)):(n.writeByte(0),n.writeUVarint(o.length),n.writeBytes(o))}decodeValue(t){let n=new j(t,this.maxBytes),r=this.readValue(n);return n.assertFinished(),r}readValue(t){let n=t.readByte(),r;if(n===0)r=gt(t.readBytes(t.readUVarintNumber(t.remaining)));else if(n===1)r=this.stringAt(t.readUVarintNumber());else throw new Error("Unknown VQF string tag.");let o=this.ordinalOf(r),i=W(r,this.maxBytes),a=o!==void 0&&1+D(o)<1+D(i.length)+i.length;if(n===1!==a)throw new Error("Non-canonical VQF string reference.");return r}};ae();var Ht=1,Jt=new Set(["version","id","transactionId","parents","actor","actorCounter","kind","target","payload","provenance"]);function or(e={}){let t=T(e),n=e.maxLogicalBytes??512*1024*1024,r=e.maxPhysicalBytes??512*1024*1024,o=e.maxEvents??t.maxEntries,i=e.maxParents??t.maxEntries,a=e.maxDigests??t.maxEntries,c=e.maxStrings??t.maxEntries;G(n),G(r);for(let[s,l]of Object.entries({maxEvents:o,maxParents:i,maxDigests:a,maxStrings:c}))if(!Number.isSafeInteger(l)||l<0||l>1e6)throw new RangeError(`Invalid VQF event codec ${s} limit.`);return{maxLogicalBytes:n,maxPhysicalBytes:r,maxEvents:o,maxParents:i,maxDigests:a,maxStrings:c,maxTableBytes:t.maxBytes}}function Ce(e,t){if(!e||typeof e!="object"||Array.isArray(e)||e instanceof Uint8Array)throw new Error(`Invalid VQF ${t}.`);return e}function ve(e,t){if(typeof e!="string")throw new Error(`Invalid VQF event ${t}.`);return z.build([e],{maxEntries:1,maxBytes:33}),e}function qt(e,t){if(typeof e!="number"&&typeof e!="bigint")throw new Error(`Invalid VQF event ${t}.`);let n=Number(e);if(!Number.isSafeInteger(n)||n<0)throw new Error(`Invalid VQF event ${t}.`);return n}function ir(e,t){if(e.length>t.maxLogicalBytes)throw new RangeError("VQF logical event payload exceeds its limit.");let n=B(e);if(!Array.isArray(n))throw new Error("Invalid VQF event payload.");if(n.length>t.maxEvents)throw new RangeError("VQF event count exceeds its limit.");let r=0;return n.map(o=>{let i=Ce(o,"event record"),a=qt(i.version,"version"),c=ve(i.id,"id"),s=ve(i.transactionId,"transaction ID");if(!Array.isArray(i.parents))throw new Error("Invalid VQF event parents.");let l=i.parents.map(b=>ve(b,"parent digest"));if(r+=l.length,r>t.maxParents)throw new RangeError("VQF event parent count exceeds its limit.");let d=i.actor,f=qt(i.actorCounter,"actor counter"),u=i.kind,h=ve(i.target,"target"),g=ve(i.payload,"payload"),E=Ce(i.provenance,"event provenance");if(a!==1||typeof d!="string"||d.length===0||f<1||typeof u!="string")throw new Error("Invalid VQF event identity fields.");if(x("event",A({version:a,transactionId:s,parents:l,actor:d,actorCounter:f,kind:u,target:h,payload:g,provenance:E}))!==c)throw new Error("VQF event identity mismatch.");let V=Object.fromEntries(Object.entries(i).filter(([b])=>!Jt.has(b)));return{version:a,id:c,transactionId:s,parents:l,actor:d,actorCounter:f,kind:u,target:h,payload:g,provenance:E,extra:V}})}function Ue(e,t){e.writeUVarint(t.length),e.writeBytes(t)}function De(e,t){let n=e.readUVarintNumber(Math.min(t,e.remaining));return e.readBytes(n)}function ar(e){return e.flatMap(t=>[t.id,t.transactionId,...t.parents,t.target,t.payload])}function cr(e,t){let n=ir(e,t),r=z.build(ar(n),{maxEntries:t.maxDigests,maxBytes:t.maxTableBytes}),o=C.build(n.flatMap(s=>[s.actor,s.kind]),{maxEntries:t.maxStrings,maxBytes:t.maxTableBytes}),i=new U(t.maxPhysicalBytes);i.writeByte(Ht),i.writeByte(0),Ue(i,r.encode()),Ue(i,o.encode()),i.writeUVarint(n.length);let a=0;for(let s of n){i.writeUVarint(s.version),i.writeUVarint(r.ordinalOf(s.id)),i.writeUVarint(r.ordinalOf(s.transactionId)),i.writeUVarint(s.parents.length);for(let l of s.parents)i.writeUVarint(r.ordinalOf(l));a+=s.parents.length,o.writeValue(s.actor,i),i.writeUVarint(s.actorCounter),o.writeValue(s.kind,i),i.writeUVarint(r.ordinalOf(s.target)),i.writeUVarint(r.ordinalOf(s.payload)),Ue(i,A(s.provenance)),Ue(i,A(s.extra))}let c=i.finish();return{bytes:c,statistics:{logicalBytes:e.length,physicalBytes:c.length,eventCount:n.length,parentReferenceCount:a,digestCount:r.count,stringCount:o.count}}}function Qe(e){let t=BigInt(e);return t<24n?1:t<=0xffn?2:t<=0xffffn?3:t<=0xffffffffn?5:9}function _t(e,t){if(e===null||typeof e=="boolean")return 1;if(typeof e=="number"||typeof e=="bigint"){let o=typeof e=="number"?BigInt(e):e;return Qe(o>=0n?o:-1n-o)}if(typeof e=="string"){let o=W(e,t).length;return Qe(o)+o}if(e instanceof Uint8Array)return Qe(e.length)+e.length;let n=Qe(Array.isArray(e)?e.length:Object.keys(e).length),r=Array.isArray(e)?e:Object.entries(e).flatMap(([o,i])=>[o,i]);for(let o of r)if(n+=_t(o,t),n>t)throw new RangeError("VQF reconstructed event payload exceeds its limit.");return n}function Pt(e,t={}){if(!(e instanceof Uint8Array))throw new Error("Expected VQF event body bytes.");let n=or(t.limits),r=new j(e,n.maxPhysicalBytes);if(r.readByte()!==Ht)throw new Error("Unsupported VQF event codec version.");if(r.readByte()!==0)throw new Error("Unsupported VQF event codec flags.");let o=z.decode(De(r,n.maxTableBytes),{maxEntries:n.maxDigests,maxBytes:n.maxTableBytes}),i=C.decode(De(r,n.maxTableBytes),{maxEntries:n.maxStrings,maxBytes:n.maxTableBytes}),a=r.readUVarintNumber(n.maxEvents);if(a>r.remaining)throw new Error("Truncated VQF event records.");let c=[],s=0;for(let u=0;u<a;u++){let h=r.readUVarintNumber(),g=o.digestAt(r.readUVarintNumber()),E=o.digestAt(r.readUVarintNumber()),m=r.readUVarintNumber(n.maxParents-s);if(m>r.remaining)throw new Error("Truncated VQF event parents.");let V=[];for(let q=0;q<m;q++)V.push(o.digestAt(r.readUVarintNumber()));s+=m;let b=i.readValue(r),p=r.readUVarintNumber(),v=i.readValue(r),R=o.digestAt(r.readUVarintNumber()),Z=o.digestAt(r.readUVarintNumber()),I=Ce(B(De(r,n.maxLogicalBytes)),"event provenance"),K=Ce(B(De(r,n.maxLogicalBytes)),"event extensions");if(Object.keys(K).some(q=>Jt.has(q)))throw new Error("VQF event extensions contain a reserved key.");if(h!==1||b.length===0||p<1)throw new Error("Invalid VQF event identity fields.");let _={version:h,transactionId:E,parents:V,actor:b,actorCounter:p,kind:v,target:R,payload:Z,provenance:I};if(x("event",A(_))!==g)throw new Error("VQF event identity mismatch.");c.push({...K,id:g,..._})}r.assertFinished();let l=_t(c,n.maxLogicalBytes);if(l>n.maxLogicalBytes)throw new RangeError("VQF logical event payload exceeds its limit.");let d=A(c);if(d.length!==l)throw new Error("VQF event payload length accounting mismatch.");let f=cr(d,n);if(f.bytes.length!==e.length||f.bytes.some((u,h)=>u!==e[h]))throw new Error("Non-canonical VQF event body.");return{logicalPayload:d,statistics:f.statistics}}y();re();$();fe();y();ze();ae();function $t(e,t){if(!(t.length>e.length))e:for(let n=0;n<=e.length-t.length;n++){for(let r=0;r<t.length;r++)if(e[n+r]!==t[r])continue e;return n}}var Le=class e{constructor(t,n,r){this.blobs=t,this.references=n,this.logicalBytes=r}get count(){return this.blobs.length}get ordinals(){return[...this.references]}get physicalBlobBytes(){return this.blobs.reduce((t,n)=>t+n.length,0)}get duplicateBlobBytesSaved(){return this.logicalBytes-this.physicalBlobBytes}static build(t,n={}){let r=T(n),o=n.candidateHash??ie,i=new Map,a=[],c=[],s=0;for(let d of t){if(a.length>=r.maxEntries)throw new RangeError("VQF blobs exceed the entry limit.");if(!(d instanceof Uint8Array)||d.length>r.maxBytes-s)throw new RangeError("VQF blobs exceed the byte limit.");s+=d.length;let f=Uint8Array.from(d),u=o(n.candidateHash?f.slice():f),h=i.get(u)??[],g=h.find(E=>k(E,f)===0);g||(g=f,h.push(g),i.set(u,h),c.push(g)),a.push(g)}c.sort(k);let l=new Map(c.map((d,f)=>[d,f]));return new e(c,a.map(d=>l.get(d)),s)}blobAt(t){return ue(t,this.count),this.blobs[t].slice()}};ae();var en=1,yt=1,tn=new Set(["id","kind","bytes","meta"]);function sr(e={}){let t=T(e),n=e.maxLogicalBytes??512*1024*1024,r=e.maxPhysicalBytes??512*1024*1024,o=e.maxObjects??t.maxEntries,i=e.maxDigests??t.maxEntries,a=e.maxStrings??t.maxEntries,c=e.maxBlobs??t.maxEntries;G(n),G(r);for(let[s,l]of Object.entries({maxObjects:o,maxDigests:i,maxStrings:a,maxBlobs:c}))if(!Number.isSafeInteger(l)||l<0||l>1e6)throw new RangeError(`Invalid VQF object codec ${s} limit.`);return{maxLogicalBytes:n,maxPhysicalBytes:r,maxObjects:o,maxDigests:i,maxStrings:a,maxBlobs:c,maxTableBytes:t.maxBytes}}function Ke(e,t){if(!e||typeof e!="object"||Array.isArray(e)||e instanceof Uint8Array)throw new Error(`Invalid VQF ${t}.`);return e}function dr(e,t){if(e.length>t.maxLogicalBytes)throw new RangeError("VQF logical object payload exceeds its limit.");let n=B(e);if(!Array.isArray(n))throw new Error("Invalid VQF object payload.");if(n.length>t.maxObjects)throw new RangeError("VQF object count exceeds its limit.");return n.map(r=>{let o=Ke(r,"object record"),i=o.id,a=o.kind,c=o.bytes,s=Ke(o.meta,"object metadata");if(typeof i!="string"||typeof a!="string")throw new Error("Invalid VQF object identity fields.");if(!(c instanceof Uint8Array))throw new Error("Invalid VQF object bytes.");if(z.build([i],{maxEntries:1,maxBytes:t.maxTableBytes}),x("object",A({kind:a,bytes:c,meta:s}))!==i)throw new Error("VQF object identity mismatch.");let l=Object.fromEntries(Object.entries(o).filter(([d])=>!tn.has(d)));return{id:i,kind:a,bytes:c,meta:s,extra:l}})}function lr(e){let t=new Map;for(let n of e){if(n.kind!=="source")continue;let r=t.get(n.id);r===void 0?t.set(n.id,n.bytes):(r===null||k(r,n.bytes)!==0)&&t.set(n.id,null)}return new Map([...t].filter(n=>n[1]!==null))}function fr(e,t){let n=lr(e);return e.map(r=>{if(!t||r.kind!=="chunk")return;let o=r.meta.sourceObject;if(typeof o!="string")return;let i=n.get(o);if(!i)return;let a=$t(i,r.bytes);return a===void 0?void 0:{sourceId:o,offset:a,length:r.bytes.length}})}function Ye(e,t){e.writeUVarint(t.length),e.writeBytes(t)}function ke(e,t){let n=e.readUVarintNumber(Math.min(t,e.remaining));return e.readBytes(n)}function pt(e,t,n,r){let o=dr(e,n),i=fr(o,t);if(t&&r===void 0){let b=o.map(()=>!1),p=pt(e,!0,n,b),v=[];for(let R=0;R<o.length;R++){if(!i[R])continue;let Z=v.find(I=>k(o[I[0]].bytes,o[R].bytes)===0);Z?Z.push(R):v.push([R])}for(let R of v){let Z=[...b];for(let K of R)Z[K]=!0;let I=pt(e,!0,n,Z);I.bytes.length<p.bytes.length&&(b=Z,p=I)}return p}let a=i.map((b,p)=>r?.[p]?b:void 0),c=[],s=new Map;for(let b=0;b<o.length;b++)a[b]||(s.set(b,c.length),c.push(b));let l=Le.build(c.map(b=>o[b].bytes),{maxEntries:n.maxBlobs,maxBytes:n.maxLogicalBytes}),d=l.ordinals,f=new Map;for(let b=0;b<o.length;b++){if(o[b].kind!=="source")continue;let p=s.get(b);if(p===void 0)throw new Error("VQF source blob is missing.");let v=d[p],R=f.get(o[b].id);R===void 0?f.set(o[b].id,v):R!==v&&f.delete(o[b].id)}let u=z.build(o.map(b=>b.id),{maxEntries:n.maxDigests,maxBytes:n.maxTableBytes}),h=C.build(o.map(b=>b.kind),{maxEntries:n.maxStrings,maxBytes:n.maxTableBytes}),g=new U(n.maxPhysicalBytes);g.writeByte(en),g.writeByte(t?yt:0),Ye(g,u.encode()),Ye(g,h.encode()),g.writeUVarint(l.count);for(let b=0;b<l.count;b++)Ye(g,l.blobAt(b));g.writeUVarint(o.length);let E=0,m=0;for(let b=0;b<o.length;b++){let p=o[b];g.writeUVarint(u.ordinalOf(p.id)),h.writeValue(p.kind,g);let v=a[b];if(v){let R=f.get(v.sourceId);if(R===void 0)throw new Error("VQF source span has no unambiguous source blob.");g.writeByte(1),g.writeUVarint(R),g.writeUVarint(v.offset),g.writeUVarint(v.length),E+=v.length,m++}else g.writeByte(0),g.writeUVarint(d[s.get(b)]);Ye(g,A(p.meta)),Ye(g,A(p.extra))}let V=g.finish();return{bytes:V,statistics:{logicalBytes:e.length,physicalBytes:V.length,objectCount:o.length,digestCount:u.count,stringCount:h.count,blobCount:l.count,duplicateBlobBytesSaved:l.duplicateBlobBytesSaved,sourceSpanBytesSaved:E,sourceSpanCount:m}}}function Xe(e){let t=BigInt(e);return t<24n?1:t<=0xffn?2:t<=0xffffn?3:t<=0xffffffffn?5:9}function nn(e,t){if(e===null||typeof e=="boolean")return 1;if(typeof e=="number"||typeof e=="bigint"){let o=typeof e=="number"?BigInt(e):e;return Xe(o>=0n?o:-1n-o)}if(typeof e=="string"){let o=W(e,t).length;return Xe(o)+o}if(e instanceof Uint8Array)return Xe(e.length)+e.length;let n=Xe(Array.isArray(e)?e.length:Object.keys(e).length),r=Array.isArray(e)?e:Object.entries(e).flatMap(([o,i])=>[o,i]);for(let o of r)if(n+=nn(o,t),n>t)throw new RangeError("VQF reconstructed object payload exceeds its limit.");return n}function rn(e,t={}){if(!(e instanceof Uint8Array))throw new Error("Expected VQF object body bytes.");let n=sr(t.limits),r=new j(e,n.maxPhysicalBytes);if(r.readByte()!==en)throw new Error("Unsupported VQF object codec version.");let o=r.readByte();if((o&~yt)!==0)throw new Error("Unsupported VQF object codec flags.");let i=(o&yt)!==0,a=z.decode(ke(r,n.maxTableBytes),{maxEntries:n.maxDigests,maxBytes:n.maxTableBytes}),c=C.decode(ke(r,n.maxTableBytes),{maxEntries:n.maxStrings,maxBytes:n.maxTableBytes}),s=r.readUVarintNumber(n.maxBlobs);if(s>r.remaining)throw new Error("Truncated VQF object blob table.");let l=[],d=0;for(let b=0;b<s;b++){let p=ke(r,n.maxLogicalBytes-d);if(d+=p.length,b>0&&k(l[b-1],p)>=0)throw new Error("VQF object blobs are not strictly sorted.");l.push(p)}let f=r.readUVarintNumber(n.maxObjects);if(f>r.remaining)throw new Error("Truncated VQF object records.");let u=[],h=0,g=0;for(let b=0;b<f;b++){let p=a.digestAt(r.readUVarintNumber()),v=c.readValue(r),R=r.readByte(),Z;if(R===0){let P=r.readUVarintNumber();if(P>=l.length)throw new RangeError("Invalid VQF object blob ordinal.");Z=l[P]}else if(R===1&&i){let P=r.readUVarintNumber();if(P>=l.length)throw new RangeError("Invalid VQF source blob ordinal.");let Ne=l[P],lt=r.readUVarintNumber(Ne.length),Qt=r.readUVarintNumber(Ne.length-lt);Z=Ne.slice(lt,lt+Qt),h+=Qt,g++}else throw new Error("Invalid VQF object byte mode.");let I=ke(r,n.maxLogicalBytes),K=ke(r,n.maxLogicalBytes),_=Ke(B(I),"object metadata"),q=Ke(B(K),"object extensions");if(Object.keys(q).some(P=>tn.has(P)))throw new Error("VQF object extensions contain a reserved key.");let dt={...q,id:p,kind:v,bytes:Z,meta:_};if(x("object",A({kind:v,bytes:Z,meta:_}))!==p)throw new Error("VQF object identity mismatch.");u.push(dt)}r.assertFinished();let E=nn(u,n.maxLogicalBytes);if(E>n.maxLogicalBytes)throw new RangeError("VQF reconstructed object payload exceeds its limit.");let m=A(u);if(m.length!==E)throw new Error("VQF object payload length calculation mismatch.");let V=pt(m,i,n);if(k(V.bytes,e)!==0)throw new Error("Non-canonical VQF object encoding.");return{logicalPayload:m,statistics:{...V.statistics,sourceSpanBytesSaved:h,sourceSpanCount:g}}}y();re();$();fe();y();function on(e,t){if(!Array.isArray(e))throw new Error("Expected VQF integer list.");t.writeUVarint(e.length);let n=-1;for(let r=0;r<e.length;r++){let o=e[r];if(!Number.isSafeInteger(o)||o<0)throw new RangeError("Invalid VQF integer list value.");if(r===0){if(o===Number.MAX_SAFE_INTEGER)throw new RangeError("VQF integer list first value overflows.");t.writeUVarint(o+1)}else{if(o<=n)throw new Error("VQF integer list is not strictly increasing.");t.writeUVarint(o-n)}n=o}}function an(e,t){let n=t.maxCount,r=t.maxValue;if(!Number.isSafeInteger(n)||n<0)throw new RangeError("Invalid VQF integer list count limit.");if(!Number.isSafeInteger(r)||r<0)throw new RangeError("Invalid VQF integer list value limit.");let o=e.readUVarintNumber(n);if(o>e.remaining)throw new Error("Truncated VQF integer list.");let i=[],a=-1;for(let c=0;c<o;c++){let s=e.readUVarintNumber();if(s<1)throw new Error("Invalid VQF integer list delta.");let l;if(c===0)l=s-1;else{if(a>Number.MAX_SAFE_INTEGER-s)throw new RangeError("VQF integer list value overflows.");l=a+s}if(l>r)throw new RangeError("VQF integer list value exceeds its limit.");i.push(l),a=l}return i}ae();var un=1;function ur(e={}){let t=T(e),n=e.maxLogicalBytes??512*1024*1024,r=e.maxPhysicalBytes??512*1024*1024,o=e.maxObjects??t.maxEntries,i=e.maxPostings??t.maxEntries,a=e.maxKeys??t.maxEntries,c=e.maxDigests??t.maxEntries,s=e.maxStrings??t.maxEntries;G(n),G(r);for(let[l,d]of Object.entries({maxObjects:o,maxPostings:i,maxKeys:a,maxDigests:c,maxStrings:s}))if(!Number.isSafeInteger(d)||d<0||d>1e6)throw new RangeError(`Invalid VQF query-index codec ${l} limit.`);return{maxLogicalBytes:n,maxPhysicalBytes:r,maxObjects:o,maxPostings:i,maxKeys:a,maxDigests:c,maxStrings:s,maxTableBytes:t.maxBytes}}function hn(e,t){if(!e||typeof e!="object"||Array.isArray(e)||e instanceof Uint8Array)throw new Error(`Invalid VQF ${t}.`);return e}function wt(e,t){if(typeof e!="string")throw new Error(`Invalid VQF query-index ${t}.`);return z.build([e],{maxEntries:1,maxBytes:33}),e}function Me(e,t){return k(W(e,Number.MAX_SAFE_INTEGER),W(t,Number.MAX_SAFE_INTEGER))}function bn(e,t,n,r){if(!Array.isArray(e))throw new Error(`Invalid VQF ${n}.`);if(e.length>r)throw new RangeError(`VQF ${n} exceed their limit.`);let o=e.map(i=>wt(i,n));for(let i=0;i<o.length;i++){if(i>0&&Me(o[i-1],o[i])>=0)throw new Error(`VQF ${n} are not strictly sorted.`);if(t&&!t.has(o[i]))throw new Error(`VQF ${n} reference unknown objects.`)}return o}function cn(e,t,n,r,o){let i=hn(e,n),a=Object.keys(i).sort(Me);if(a.length>r.maxKeys)throw new RangeError(`VQF ${n} exceed their key limit.`);let c={};for(let s of a){W(s,r.maxLogicalBytes);let l=bn(i[s],t,`${n} postings`,r.maxPostings-o.value);if(o.value+=l.length,o.value>r.maxPostings)throw new RangeError("VQF query-index postings exceed their limit.");c[s]=l}return c}function hr(e,t){if(e.length>t.maxLogicalBytes)throw new RangeError("VQF logical query-index payload exceeds its limit.");let n=hn(B(e),"query-index payload"),r=n.version;if(r!==1&&r!==1n)throw new Error("Unsupported VQF query-index version.");let o=wt(n.stateRoot,"state root"),i=bn(n.objectIds,void 0,"query-index object IDs",t.maxObjects),a=new Set(i),c={value:0},s=cn(n.kindPostings,a,"kind postings",t,c),l=cn(n.fieldPostings,a,"field postings",t,c),d=wt(n.indexRoot,"index root");if(x("query-index",A({fieldPostings:l,kindPostings:s,objectIds:i,stateRoot:o,version:1}))!==d)throw new Error("VQF query-index root mismatch.");return{version:1,stateRoot:o,objectIds:i,kindPostings:s,fieldPostings:l,indexRoot:d}}function sn(e,t){e.writeUVarint(t.length),e.writeBytes(t)}function dn(e,t){let n=e.readUVarintNumber(Math.min(t,e.remaining));return e.readBytes(n)}function br(e){return[...Object.keys(e.kindPostings),...Object.keys(e.fieldPostings)]}function ln(e,t,n,r,o){let i=Object.keys(t).sort(Me);e.writeUVarint(i.length);let a=0;for(let c of i){r.writeValue(c,e);let s=t[c].map(l=>{let d=n.get(l);if(d===void 0)throw new Error("VQF query-index posting references an unknown object.");return d});if(a+=s.length,a>o)throw new RangeError("VQF query-index postings exceed their limit.");on(s,e)}return a}function fn(e,t,n,r,o){let i=e.readUVarintNumber(r.maxKeys),a={},c;for(let s=0;s<i;s++){let l=n.readValue(e);if(c!==void 0&&Me(c,l)>=0)throw new Error("VQF query-index posting keys are not strictly sorted.");let d=r.maxPostings-o.value,f=t.length===0?0:Math.min(d,t.length),u=an(e,{maxCount:f,maxValue:t.length===0?0:t.length-1});if(o.value+=u.length,o.value>r.maxPostings)throw new RangeError("VQF query-index postings exceed their limit.");a[l]=u.map(h=>{if(h>=t.length)throw new RangeError("Invalid VQF query-index object ordinal.");return t[h]}),c=l}return a}function mr(e,t){let n=hr(e,t),r=z.build([...n.objectIds,n.stateRoot,n.indexRoot],{maxEntries:t.maxDigests,maxBytes:t.maxTableBytes}),o=C.build(br(n),{maxEntries:t.maxStrings,maxBytes:t.maxTableBytes}),i=new Map(n.objectIds.map((d,f)=>[d,f])),a=new U(t.maxPhysicalBytes);a.writeByte(un),a.writeByte(0),sn(a,r.encode()),sn(a,o.encode()),a.writeUVarint(n.objectIds.length);for(let d of n.objectIds)a.writeUVarint(r.ordinalOf(d));let c=ln(a,n.kindPostings,i,o,t.maxPostings),s=ln(a,n.fieldPostings,i,o,t.maxPostings-c);a.writeUVarint(r.ordinalOf(n.stateRoot)),a.writeUVarint(r.ordinalOf(n.indexRoot));let l=a.finish();return{bytes:l,statistics:{logicalBytes:e.length,physicalBytes:l.length,objectCount:n.objectIds.length,kindKeyCount:Object.keys(n.kindPostings).length,fieldKeyCount:Object.keys(n.fieldPostings).length,postingIdCount:c+s,digestCount:r.count,stringCount:o.count}}}function qe(e){let t=BigInt(e);return t<24n?1:t<=0xffn?2:t<=0xffffn?3:t<=0xffffffffn?5:9}function mn(e,t){if(e===null||typeof e=="boolean")return 1;if(typeof e=="number"||typeof e=="bigint"){let o=typeof e=="number"?BigInt(e):e;return qe(o>=0n?o:-1n-o)}if(typeof e=="string"){let o=W(e,t).length;return qe(o)+o}if(e instanceof Uint8Array)return qe(e.length)+e.length;let n=qe(Array.isArray(e)?e.length:Object.keys(e).length),r=Array.isArray(e)?e:Object.entries(e).flatMap(([o,i])=>[o,i]);for(let o of r)if(n+=mn(o,t),n>t)throw new RangeError("VQF reconstructed query-index payload exceeds its limit.");return n}function gn(e,t={}){if(!(e instanceof Uint8Array))throw new Error("Expected VQF query-index body bytes.");let n=ur(t.limits),r=new j(e,n.maxPhysicalBytes);if(r.readByte()!==un)throw new Error("Unsupported VQF query-index codec version.");if(r.readByte()!==0)throw new Error("Unsupported VQF query-index codec flags.");let o=z.decode(dn(r,n.maxTableBytes),{maxEntries:n.maxDigests,maxBytes:n.maxTableBytes}),i=C.decode(dn(r,n.maxTableBytes),{maxEntries:n.maxStrings,maxBytes:n.maxTableBytes}),a=r.readUVarintNumber(n.maxObjects);if(a>r.remaining)throw new Error("Truncated VQF query-index object IDs.");let c=[];for(let b=0;b<a;b++){let p=o.digestAt(r.readUVarintNumber());if(b>0&&Me(c[b-1],p)>=0)throw new Error("VQF query-index object IDs are not strictly sorted.");c.push(p)}let s={value:0},l=fn(r,c,i,n,s),d=fn(r,c,i,n,s),f=o.digestAt(r.readUVarintNumber()),u=o.digestAt(r.readUVarintNumber());if(r.assertFinished(),x("query-index",A({fieldPostings:d,kindPostings:l,objectIds:c,stateRoot:f,version:1}))!==u)throw new Error("VQF query-index root mismatch.");let g={fieldPostings:d,indexRoot:u,kindPostings:l,objectIds:c,stateRoot:f,version:1},E=mn(g,n.maxLogicalBytes);if(E>n.maxLogicalBytes)throw new RangeError("VQF logical query-index payload exceeds its limit.");let m=A(g);if(m.length!==E)throw new Error("VQF query-index payload length accounting mismatch.");let V=mr(m,n);if(V.bytes.length!==e.length||V.bytes.some((b,p)=>b!==e[p]))throw new Error("Non-canonical VQF query-index body.");return{logicalPayload:m,statistics:V.statistics}}var gr=Uint8Array.of(86,81,70,49),yr=1,At=56,He=1,Je=2,pn=3;function pr(e){if(!/^sha256-[0-9a-f]{64}$/.test(e))throw new Error("Invalid VQF digest.");let t=new Uint8Array(32);for(let n=0;n<t.length;n++)t[n]=Number.parseInt(e.slice(7+n*2,9+n*2),16);return t}function yn(e,t){return e.length===t.length&&e.every((n,r)=>n===t[r])}function wr(e){return pr(x("vqf-physical",e))}function Ar(e,t){if(e===He)return rn(t);if(e===Je)return Pt(t);if(e===pn)return gn(t);throw new Error("Unsupported VQF envelope codec kind.")}function xt(e,t){if(!(e instanceof Uint8Array))throw new Error("Expected VQF envelope bytes.");if(G(e.length),e.length<At)throw new Error("Truncated VQF envelope.");let n=new j(e);if(!yn(n.readBytes(4),gr))throw new Error("Invalid VQF envelope magic.");if(n.readByte()!==yr)throw new Error("Unsupported VQF envelope version.");let r=n.readByte();if(r!==t)throw new Error("VQF envelope codec kind does not match its segment.");if(n.readUint16LE()!==0)throw new Error("Unsupported VQF envelope flags.");let o=n.readUint64LE(),i=n.readUint64LE();if(o>BigInt(512*1024*1024)||i>BigInt(e.length-At)||i!==BigInt(e.length-At))throw new Error("Invalid VQF envelope lengths.");let a=n.readBytes(32),c=n.readBytes(Number(i));if(n.assertFinished(),!yn(a,wr(c)))throw new Error("VQF physical body digest mismatch.");let s=Ar(r,c);if(s.logicalPayload.length!==Number(o))throw new Error("VQF logical payload length mismatch.");return{logicalPayload:s.logicalPayload,body:c,statistics:s.statistics}}y();re();function xn(e){let t=e.objects.map(i=>i.id).sort(Nt),n={},r={};for(let i of e.objects){In(n,i.kind,i.id),Et(r,"id",i.id,i.id),Et(r,"kind",i.kind,i.id);for(let[a,c]of Object.entries(i.meta))Er(c)&&Et(r,`meta.${a.toLowerCase()}`,c,i.id)}wn(n),wn(r);let o={fieldPostings:r,kindPostings:n,objectIds:t,stateRoot:e.stateRoot,version:1};return{...o,indexRoot:x("query-index",A(o))}}function En(e,t){if(!t||t.version!==1||t.stateRoot!==e.stateRoot||!Array.isArray(t.objectIds)||!Vn(t.indexRoot))throw new Error("Malformed V5 query index.");Rn(t.objectIds,"V5 query index object IDs"),An(t.kindPostings,t.objectIds,"V5 query index kind postings"),An(t.fieldPostings,t.objectIds,"V5 query index field postings");let n={fieldPostings:t.fieldPostings,kindPostings:t.kindPostings,objectIds:t.objectIds,stateRoot:t.stateRoot,version:1};if(x("query-index",A(n))!==t.indexRoot)throw new Error("V5 query index root mismatch.");if(xn(e).indexRoot!==t.indexRoot)throw new Error("V5 query index contents do not match the image.")}function It(e,t){let n,r=o=>{if(!o){n=new Set;return}n?n=new Set(o.filter(i=>n?.has(i))):n=new Set(o)};t.kind!==null&&r(e.kindPostings[t.kind]);for(let o of t.filters)r(e.fieldPostings[Nn(o.field,o.value)]);return n??new Set(e.objectIds)}function In(e,t,n){(e[t]??=[]).push(n)}function Et(e,t,n,r){In(e,Nn(t,n),r)}function wn(e){for(let t of Object.values(e))t.sort(Nt)}function Nn(e,t){return`${e.length}:${e}|${xr(t)}`}function xr(e){if(e===null)return"null";if(typeof e=="string"){let t=e.toLowerCase().replace(/\s+/gu," ").trim();return`string:${t.length}:${t}`}return typeof e=="boolean"?`boolean:${e?"1":"0"}`:typeof e=="bigint"?`bigint:${e.toString()}`:typeof e=="number"&&Number.isSafeInteger(e)?`number:${e}`:`unsupported:${String(e)}`}function Er(e){return e===null||typeof e=="boolean"||typeof e=="number"&&Number.isSafeInteger(e)||typeof e=="string"||typeof e=="bigint"}function Nt(e,t){let n=new TextEncoder().encode(e),r=new TextEncoder().encode(t);for(let o=0;o<Math.min(n.length,r.length);o++)if(n[o]!==r[o])return n[o]-r[o];return n.length-r.length}function Vn(e){if(typeof e!="string")return!1;try{return le(e),!0}catch{return!1}}function Rn(e,t){for(let n=0;n<e.length;n++)if(!Vn(e[n])||n>0&&Nt(e[n-1],e[n])>=0)throw new Error(`${t} are not strictly sorted.`)}function An(e,t,n){if(!e||typeof e!="object"||Array.isArray(e))throw new Error(`${n} are malformed.`);let r=new Set(t);for(let o of Object.values(e))if(Rn(o,n),o.some(i=>!r.has(i)))throw new Error(`${n} reference unknown objects.`)}var kn="KNLOV5\0\0",Mn=5,Vt=16,be=128;var Zn=1,Ir="KNLOSB1\0",Nr="KSEG",Ze=1,Yt=2,Rt=3,vn=128,Vr=512*1024*1024,Rr=1024;function ye(e){if(e.version!==1||e.default!=="allow"&&e.default!=="deny")throw new Error("Unsupported V5 policy.");let t=e.rules??[];for(let o of t){if(o.effect!=="allow"&&o.effect!=="deny"||o.action!=="query"&&o.action!=="read")throw new Error("Invalid V5 policy rule.");if(o.principal!==void 0&&(!o.principal||typeof o.principal!="string"))throw new Error("Invalid V5 policy principal.");if(o.kind!==void 0&&(!o.kind||typeof o.kind!="string"))throw new Error("Invalid V5 policy kind.")}let n=[...t].sort((o,i)=>ut(Yn(o),Yn(i))).map(o=>{let i={action:o.action,effect:o.effect};return o.kind!==void 0&&(i.kind=o.kind.toLowerCase()),o.principal!==void 0&&(i.principal=o.principal),i}),r=n.length>0?{default:e.default,rules:n}:{default:e.default};return x("policy",A(r))}function Yn(e){return`${e.effect}\0${e.action}\0${e.principal??""}\0${e.kind?.toLowerCase()??""}`}function F(e){let t=Tn(e),n=jn(t);return{bytes:t.slice(),...n}}function Gn(e){let t=jn(Tn(e));return{valid:!0,stateRoot:t.stateRoot,commitDigest:t.commitDigest,activeSuperblock:t.activeSuperblock,segments:t.segments}}function kt(e){return Gn(e)}function jn(e){if(e.length<Vt+be*2)throw new Error("Invalid V5 image: truncated header.");if(Q().decode(e.slice(0,8))!==kn)throw new Error("Invalid V5 image magic.");let t=new DataView(e.buffer,e.byteOffset,e.byteLength);if(t.getUint16(8,!0)!==Mn||t.getUint16(12,!0)!==be)throw new Error("Unsupported V5 image header.");let n=["A","B"].map((m,V)=>vr(e,Vt+V*be,m)).filter(m=>m!==void 0);if(!n.length)throw new Error("No valid V5 superblock.");let r=[],o=Vt+be*2,i=new Set;for(;o<e.length;){if(r.length>=Rr)throw new Error("V5 image exceeds the segment limit.");if(e.length-o<48)throw new Error("Invalid V5 segment header bounds.");let m=Yr(e,o);if(![Ze,Yt,Rt].includes(m.kind)&&m.kind<vn)throw new Error(`Unknown non-optional V5 segment: ${m.kind}.`);if(m.kind<=Rt&&m.schema!==1)throw new Error(`Unsupported required V5 segment schema: ${m.kind}/${m.schema}.`);if(i.has(m.kind)&&m.kind<vn)throw new Error(`Duplicate required V5 segment: ${m.kind}.`);i.add(m.kind),r.push(m),o+=m.length}if(o!==e.length)throw new Error("Invalid V5 segment alignment.");let a=r.find(m=>m.kind===Rt),c=r.find(m=>m.kind===Ze),s=r.find(m=>m.kind===Yt);if(!a||!c||!s)throw new Error("V5 image is missing a required segment.");let l=vt(e,a),d=Zr(l),f=x("commit",l),u=x("state",le(f));n.sort((m,V)=>Number(V.generation-m.generation));let h=n.find(m=>m.commitOffset===a.offset&&m.commitLength===a.length&&m.commitDigest===f&&m.stateRoot===u);if(!h)throw new Error("No V5 superblock points to a valid commit.");if(h.commitDigest!==f||h.stateRoot!==u)throw new Error("V5 commit/state root mismatch.");if(d.objectSegmentDigest!==c.digest||d.eventSegmentDigest!==s.digest)throw new Error("V5 commit segment digest mismatch.");let g=kr(vt(e,c)),E=Mr(vt(e,s));if(x("object-root",A(g.map(m=>m.id)))!==d.objectRoot)throw new Error("V5 object root mismatch.");if(x("event-root",A(E.map(m=>m.id)))!==d.eventRoot)throw new Error("V5 event root mismatch.");return{stateRoot:u,commitDigest:f,commit:d,objects:g,events:E,segments:r,activeSuperblock:h.slot}}function vr(e,t,n){let r=e.slice(t,t+be);if(r.length!==be||Q().decode(r.slice(0,8))!==Ir)return;let o=new DataView(r.buffer,r.byteOffset,r.byteLength),i=o.getBigUint64(8,!0),a=Number(o.getBigUint64(16,!0)),c=Number(o.getBigUint64(24,!0));if(!Number.isSafeInteger(a)||!Number.isSafeInteger(c)||c<48||a+c>e.length)return;let s=Re(r.slice(32,64)),l=Re(r.slice(64,96));if(Re(r.slice(96,128))===x("superblock",r.slice(0,96)))return{slot:n,generation:i,commitOffset:a,commitLength:c,commitDigest:s,stateRoot:l}}function Yr(e,t){let n=e.slice(t,t+48);if(Q().decode(n.slice(0,4))!==Nr)throw new Error("Invalid V5 segment magic.");let r=new DataView(n.buffer,n.byteOffset,n.byteLength),o=r.getUint8(4),i=r.getUint8(5),a=r.getUint16(6,!0),c=Number(r.getBigUint64(8,!0));if(!Number.isSafeInteger(c)||c>Vr||t+48+c>e.length)throw new Error("Invalid V5 segment length.");let s=48+c,l=e.slice(t+48,t+s),d=Re(n.slice(16,48));if(a===0){if(d!==x("segment",l))throw new Error(`V5 segment digest mismatch: ${o}.`)}else{if(a!==Zn||![Ze,Yt].includes(o)||i!==1)throw new Error(`Unsupported V5 segment encoding: ${o}/${a}.`);let u=xt(l,o===Ze?He:Je).logicalPayload;if(d!==x("segment",u))throw new Error(`V5 segment logical digest mismatch: ${o}.`)}return{kind:o,schema:i,flags:a,offset:t,length:s,payloadLength:c,digest:d}}function vt(e,t){let n=e.slice(t.offset+48,t.offset+t.length);if(t.flags===0)return n;let r=t.kind===Ze?He:Je;return xt(n,r).logicalPayload}function kr(e){let t=Fe(e);if(!Array.isArray(t))throw new Error("Invalid V5 object segment.");return t.map(n=>{let r=me(n),o=ge(r.id),i=ge(r.kind),a=Gr(r.bytes),c=me(r.meta);if(x("object",A({kind:i,bytes:a,meta:c}))!==o)throw new Error("V5 object identity mismatch.");return{id:o,kind:i,bytes:a,meta:c}})}function Mr(e){let t=Fe(e);if(!Array.isArray(t))throw new Error("Invalid V5 event segment.");return t.map(n=>{let r=me(n),o=S(r.id),i={version:_e(r.version),transactionId:S(r.transactionId),parents:Bn(r.parents),actor:ge(r.actor),actorCounter:_e(r.actorCounter),kind:ge(r.kind),target:S(r.target),payload:S(r.payload),provenance:me(r.provenance)};if(i.version!==1||i.actor.length===0||i.actorCounter<1||x("event",A({...i}))!==o)throw new Error("V5 event identity mismatch.");return{...i,version:1,id:o}})}function Zr(e){let t=me(Fe(e)),n={version:_e(t.version),parents:Bn(t.parents),transactionRoot:S(t.transactionRoot),objectRoot:S(t.objectRoot),eventRoot:S(t.eventRoot),views:jr(t.views),schemaRoot:S(t.schemaRoot),policyRoot:S(t.policyRoot),runtimeContract:S(t.runtimeContract),sequence:_e(t.sequence),actor:ge(t.actor),objectSegmentDigest:S(t.objectSegmentDigest),eventSegmentDigest:S(t.eventSegmentDigest)};if(n.version!==1||n.sequence<1||n.actor.length===0||new Set(n.parents).size!==n.parents.length)throw new Error("Malformed V5 commit.");return{...n,version:1}}function me(e){if(!e||typeof e!="object"||Array.isArray(e)||e instanceof Uint8Array)throw new Error("Expected V5 CBOR map.");return e}function ge(e){if(typeof e!="string")throw new Error("Expected V5 text value.");return e}function _e(e){if(typeof e!="number"&&typeof e!="bigint")throw new Error("Expected V5 integer value.");let t=Number(e);if(!Number.isSafeInteger(t))throw new Error("V5 integer exceeds safe range.");return t}function Gr(e){if(!(e instanceof Uint8Array))throw new Error("Expected V5 byte string.");return e}function S(e){let t=ge(e);return le(t),t}function Bn(e){if(!Array.isArray(e))throw new Error("Expected V5 digest array.");return e.map(t=>S(t))}function jr(e){let t=me(e??null);return Object.fromEntries(Object.entries(t).map(([n,r])=>[n,S(r)]))}function Tn(e){return e instanceof Uint8Array?e:new Uint8Array(e)}y();se();y();function Wn(e,t){En(Br(e),t)}function Br(e){return Tr(e)?e:F(e)}function Tr(e){return typeof e=="object"&&e!==null&&"stateRoot"in e&&"objects"in e}var Wr=100,zn=1e3;function zr(e){if(typeof e!="string"||!e.trim())throw new Error("V5 EQL query must be a non-empty string.");let t=Fr(e),n=0;Or(t,n++,"FROM");let r=t[n++];if(!r||r.type!=="word")throw new Error("V5 EQL FROM requires an object kind or *.");let o=r.value==="*"?null:J(r.value);if(o!==null&&!o)throw new Error("V5 EQL object kind cannot be empty.");let i=[],a=[];for(;L(t[n],"JOIN");){n++;let d=t[n++];if(!d||d.type!=="word")throw new Error("V5 EQL JOIN requires an object kind or *.");let f=d.value==="*"?null:J(d.value);if(f!==null&&!f)throw new Error("V5 EQL JOIN object kind cannot be empty.");if(!L(t[n],"ON"))throw new Error("V5 EQL JOIN requires ON.");n++;let u=t[n++];if(!u||u.type!=="word"||!Pe(u.value))throw new Error(`Unsupported V5 EQL join field: ${u?.value??""}.`);let h=t[n++];if(!h||h.type!=="equals")throw new Error("V5 EQL JOIN currently supports only equality (=).");let g=t[n++];if(!g||g.type!=="word"||!Pe(g.value))throw new Error(`Unsupported V5 EQL join field: ${g?.value??""}.`);if(a.push({kind:f,leftField:$e(u.value),rightField:$e(g.value)}),a.length>4)throw new Error("V5 EQL JOIN is limited to 4 clauses.")}if(L(t[n],"WHERE"))for(n++;;){let d=t[n++];if(!d||d.type!=="word"||!Pe(d.value))throw new Error(`Unsupported V5 EQL field: ${d?.value??""}.`);let f=t[n++];if(!f||f.type!=="equals")throw new Error("V5 EQL WHERE currently supports only equality (=).");if(i.push({field:$e(d.value),op:"=",value:Ur(t[n++])}),L(t[n],"AND")){n++;continue}break}let c=null;if(L(t[n],"SEARCH")){n++;let d=t[n++];if(!d||d.type!=="string")throw new Error("V5 EQL SEARCH requires a quoted string.");if(c=J(d.value),!c)throw new Error("V5 EQL SEARCH cannot be empty.")}let s;if(L(t[n],"ORDER")){if(n++,!L(t[n],"BY"))throw new Error("V5 EQL ORDER requires BY.");n++;let d=t[n++];if(!d||d.type!=="word"||!Pe(d.value))throw new Error(`Unsupported V5 EQL order field: ${d?.value??""}.`);let f="asc";(L(t[n],"ASC")||L(t[n],"DESC"))&&(f=t[n++].value.toLowerCase()),s={field:$e(d.value),direction:f}}let l=Wr;if(L(t[n],"LIMIT")){n++;let d=t[n++];if(!d||d.type!=="word"||!/^\d+$/.test(d.value))throw new Error("V5 EQL LIMIT requires a positive integer.");if(l=Number(d.value),!Number.isSafeInteger(l)||l<1||l>zn)throw new Error(`V5 EQL LIMIT must be between 1 and ${zn}.`)}if(n!==t.length)throw new Error(`Unexpected V5 EQL token: ${t[n]?.value??""}.`);return i.sort((d,f)=>pe(d.field,f.field)||pe(tt(d.value),tt(f.value))),{version:1,source:"knowledge-image-v5",kind:o,filters:i,search:c,limit:l,...s?{orderBy:s}:{},...a.length?{joins:a}:{}}}function Sr(e,t,n){let r=Un(e)?F(e.bytes):F(e),o=typeof t=="string"?zr(t):t;Dr(o),n&&Wn(r,n);let i=n?It(n,o):void 0,a=x("query-plan",A(o)),c=o.textQuery?.rank==="relevance",l=r.objects.filter(u=>i===void 0||i.has(u.id)).filter(u=>Qr(u,o)).map(u=>({object:u,joinedObjectIds:Hr(r.objects,u,o.joins??[]),score:c&&o.textQuery?Lr(u,o.textQuery.terms):void 0})).filter(u=>u.joinedObjectIds!==void 0).sort((u,h)=>Xr(u,h,o)).slice(0,o.limit).map(({object:u,joinedObjectIds:h})=>(h??[]).length?{objectId:u.id,kind:u.kind,joinedObjectIds:h??[]}:{objectId:u.id,kind:u.kind}),d={stateRoot:r.stateRoot,planRoot:a,objectIds:l.map(u=>u.objectId)};o.joins?.length&&(d.joinedObjectIds=l.map(u=>u.joinedObjectIds??[]));let f=x("query-result",A({...d}));return{version:1,stateRoot:r.stateRoot,plan:o,planRoot:a,hits:l,resultRoot:f}}function ot(e,t){let n=Un(e)?F(e.bytes):F(e);if(!t||t.version!==1||t.stateRoot!==n.stateRoot)throw new Error("V5 query result state root mismatch.");let r=Sr(n,t.plan);if(r.planRoot!==t.planRoot||r.resultRoot!==t.resultRoot||JSON.stringify(r.hits)!==JSON.stringify(t.hits))throw new Error("V5 query result root mismatch.")}function Fr(e){let t=[],n=0;for(;n<e.length;){for(;/\s/u.test(e[n]??"");)n++;if(n>=e.length)break;if(e[n]==="="){t.push({type:"equals",value:"="}),n++;continue}if(e[n]==='"'){n++;let i="",a=!1;for(;n<e.length;){let c=e[n++];if(c==='"'){a=!0;break}if(c==="\\"){let s=e[n++];if(s!=='"'&&s!=="\\")throw new Error("V5 EQL only supports escaped quotes and backslashes.");i+=s}else i+=c}if(!a)throw new Error("Unterminated V5 EQL string literal.");t.push({type:"string",value:i});continue}let r=n;for(;n<e.length&&!/\s/u.test(e[n]??"")&&e[n]!=="=";)n++;let o=e.slice(r,n);if(!/^[A-Za-z0-9_.*-]+$/u.test(o))throw new Error(`Invalid V5 EQL token: ${o}.`);t.push({type:"word",value:o})}return t}function Or(e,t,n){if(!L(e[t],n))throw new Error(`V5 EQL query must start with ${n}.`)}function L(e,t){return e?.type==="word"&&e.value.toUpperCase()===t}function Ur(e){if(!e)throw new Error("V5 EQL WHERE requires a literal.");if(e.type==="string")return J(e.value);if(e.type!=="word")throw new Error("V5 EQL WHERE requires a scalar literal.");if(e.value==="true")return!0;if(e.value==="false")return!1;if(e.value==="null")return null;if(/^-?\d+$/u.test(e.value)){let t=Number(e.value);if(Number.isSafeInteger(t))return t}throw new Error(`Invalid V5 EQL literal: ${e.value}.`)}function Pe(e){return e.toLowerCase()==="id"||e.toLowerCase()==="kind"||/^meta\.[A-Za-z0-9_-]+$/u.test(e)}function $e(e){let t=e.toLowerCase();return t==="id"||t==="kind"?t:`meta.${t.slice(5)}`}function J(e){return e.toLowerCase().replace(/\s+/gu," ").trim()}function tt(e){return e===null?"null:":`${typeof e}:${String(e)}`}function pe(e,t){let n=O().encode(e),r=O().encode(t);for(let o=0;o<Math.min(n.length,r.length);o++)if(n[o]!==r[o])return n[o]-r[o];return n.length-r.length}function Dr(e){if(!e||e.version!==1||e.source!=="knowledge-image-v5")throw new Error("Malformed V5 query plan.");if(e.textQuery===void 0)return;if(e.search!==null)throw new Error("V5 query plan cannot set search and textQuery together.");let t=e.textQuery;if(!t||t.mode!=="all"&&t.mode!=="any"&&t.mode!=="partial"||t.rank!=="id"&&t.rank!=="relevance"||!Array.isArray(t.terms))throw new Error("Malformed V5 text query.");for(let n of t.terms)if(!n||typeof n.text!="string"||n.text.length===0||typeof n.phrase!="boolean")throw new Error("Malformed V5 text query term.")}function Qr(e,t){if(t.kind!==null&&e.kind!==t.kind)return!1;for(let n of t.filters){let r=n.field==="id"?e.id:n.field==="kind"?e.kind:e.meta[n.field.slice(5)];if(!rt(r)||!On(r,n.value))return!1}if(t.textQuery)return Cr(e,t.textQuery);if(t.search!==null){let n=J(Q().decode(e.bytes));if(!t.search.split(" ").every(r=>n.includes(r)))return!1}return!0}function Cr(e,t){if(t.terms.length===0)return!1;let n=et(Fn(e),t.terms).matched;return t.mode==="all"?n===t.terms.length:n>0}function Lr(e,t){let n=Fn(e),r=n.split(/\r?\n/u),o=`${Kr(e).toLowerCase()}
+${r[0]??""}`;return{matched:et(n,t).matched,title:et(o,t).occurrences,body:et(r.slice(1).join(`
+`),t).occurrences}}function Xr(e,t,n){if(n.orderBy){let r=Jr(nt(e.object,n.orderBy.field),nt(t.object,n.orderBy.field));if(r!==0)return n.orderBy.direction==="desc"?-r:r}if(n.textQuery?.rank==="relevance"&&e.score&&t.score){let r=t.score.matched-e.score.matched;if(r!==0)return r;let o=t.score.title-e.score.title;if(o!==0)return o;let i=t.score.body-e.score.body;if(i!==0)return i}return pe(e.object.id,t.object.id)}function Fn(e){return Q().decode(e.bytes).toLowerCase()}function Kr(e){let t=e.meta.path;if(typeof t!="string")return"";let n=t.split(/[\\/]/u).filter(r=>r.length>0);return n[n.length-1]??""}function et(e,t){let n=0,r=0;for(let o of t){let i=qr(e,o.text);i>0&&(n+=1),r+=i}return{matched:n,occurrences:r}}function qr(e,t){let n=J(t),r=J(e);if(!n)return 0;let o=0,i=0;for(;i<=r.length-n.length;){let a=r.indexOf(n,i);if(a<0)break;let c=a===0?"":r[a-1]??"",s=a+n.length,l=s>=r.length?"":r[s]??"";!Sn(c)&&!Sn(l)&&(o+=1),i=a+1}return o}function Sn(e){return e!==""&&/\p{L}/u.test(e)}function Hr(e,t,n){if(!n.length)return[];let r=[];for(let o of n){let i=nt(t,o.leftField),a=e.filter(c=>(o.kind===null||c.kind===o.kind)&&rt(i)&&On(nt(c,o.rightField),i)).map(c=>c.id).sort(pe);if(!a.length)return;r.push(...a)}return[...new Set(r)].sort(pe)}function nt(e,t){return t==="id"?e.id:t==="kind"?e.kind:e.meta[t.slice(5)]}function Jr(e,t){let n=!rt(e),r=!rt(t);if(n||r)return n===r?0:n?1:-1;if(e===t)return 0;if(typeof e=="number"&&typeof t=="number")return e<t?-1:1;if((typeof e=="number"||typeof e=="bigint")&&(typeof t=="number"||typeof t=="bigint")){let o=typeof e=="bigint"?e:BigInt(e),i=typeof t=="bigint"?t:BigInt(t);return o<i?-1:1}return typeof e=="string"&&typeof t=="string"?pe(J(e),J(t)):typeof e=="boolean"&&typeof t=="boolean"?e?1:-1:tt(e).localeCompare(tt(t))}function rt(e){return e===null||typeof e=="boolean"||typeof e=="number"||typeof e=="string"||typeof e=="bigint"}function On(e,t){return typeof e=="bigint"&&typeof t=="number"?Number.isSafeInteger(t)&&e===BigInt(t):typeof e=="string"&&typeof t=="string"?J(e)===t:e===t||typeof e=="number"&&typeof t=="number"&&Object.is(e,t)}function Un(e){return typeof e=="object"&&e!==null&&"stateRoot"in e&&"objects"in e}y();function Dn(e,t,n,r,o="query"){let i=Pr(e)?e:F(e);if(!r||typeof r!="string")throw new Error("V5 authorization principal must be non-empty.");if(o!=="query"&&o!=="read")throw new Error("Unsupported V5 authorization action.");ot(i,t);let a=ye(n);if(a!==i.commit.policyRoot)throw new Error("V5 policy root does not match the committed image.");let c=[],s=[];for(let f of t.hits)_r(f,n,r,o)?c.push(f):s.push(f);let l=s.length===0?"allow":c.length===0?"deny":"partial",d=x("authorization",A({action:o,allowedObjectIds:c.map(f=>f.objectId),decision:l,deniedObjectIds:s.map(f=>f.objectId),planRoot:t.planRoot,policyRoot:a,principal:r,stateRoot:i.stateRoot}));return{version:1,stateRoot:i.stateRoot,policyRoot:a,planRoot:t.planRoot,principal:r,action:o,decision:l,allowedHits:c,deniedHits:s,authorizationRoot:d}}function _r(e,t,n,r){let o=(t.rules??[]).filter(i=>i.action===r&&(i.principal===void 0||i.principal===n)&&(i.kind===void 0||i.kind.toLowerCase()===e.kind));return o.some(i=>i.effect==="deny")?!1:o.some(i=>i.effect==="allow")?!0:t.default==="allow"}function Pr(e){return typeof e=="object"&&e!==null&&"stateRoot"in e&&"objects"in e}y();re();ze();se();var ct="knolo-receipt-bundle-v1",Ge="openclaw-knolo-query-v1",jt="knolo-mcp-evidence-receipt-v1",$r="openclaw-query-receipt",it=/^[a-f0-9]{64}$/,Mt=/^sha256-[a-f0-9]{64}$/,eo=/^qr_[a-f0-9]{24}$/,to=/^er_[a-f0-9]{24}$/,no=/^[a-z0-9-]+\/[a-z0-9-]+@[^@\s]+$/,ro=new Set(["all","any","partial","none"]),oo=new Set(["knolo_kar_evaluate","knolo_kar_verify","knolo_cortex_verify","knolo_kite_evaluate","knolo_kite_verify"]),io=["version","receiptId","recordDigest","createdAt","imageId","byteSha256","stateRoot","caller","query","match","hitCount","durationMs","queryResult","authorization","returned"],ao=["version","receiptId","recordDigest","createdAt","imageId","byteSha256","stateRoot","caller","tool","graphSha256","outcome"];function Bt(e,t){let n=lo(e),r=go(t),o=ie(r);if(o!==n.pack.byteSha256||o!==n.receiptByteSha256)throw new Error("Receipt bundle pack byte digest mismatch.");kt(r);let i=F(r);if(i.stateRoot!==n.pack.stateRoot||i.stateRoot!==n.receiptStateRoot)throw new Error("Receipt bundle state root mismatch.");if(ye(n.policy)!==i.commit.policyRoot)throw new Error("Receipt bundle policy root mismatch.");return n.type===Ge?co(n,i):so(n,i)}function co(e,t){let n=e.receipt;if(at(n,["query","queryResult","authorization","returned"],"Query receipt"),e.redactedCaller)Cn(n,["caller","recordDigest"],"Redacted query receipt"),we(n,io,"Redacted query receipt");else{at(n,["caller","recordDigest"],"Query receipt");let c=M(n,"recordDigest","Query receipt");if(!Mt.test(c)||c!==ho(n))throw new Error("Receipt bundle record digest mismatch.");Qn(n.caller)}if(!M(n,"query","Query receipt"))throw new Error("Query receipt is missing the query text.");let o=n.queryResult,i=n.authorization;try{ot(t,o)}catch(c){throw new Error(`Receipt bundle query result mismatch: ${Gt(c)}`)}let a;try{a=Dn(t,o,e.policy,e.principal,"query")}catch(c){throw new Error(`Receipt bundle authorization mismatch: ${Gt(c)}`)}if(JSON.stringify(a)!==JSON.stringify(i))throw new Error("Receipt bundle authorization mismatch.");return uo(n,t,a),{ok:!0,version:ct,type:Ge,receiptId:M(n,"receiptId","Query receipt"),byteSha256:e.pack.byteSha256,stateRoot:t.stateRoot,principal:e.principal,redactedCaller:e.redactedCaller,integrity:"record-and-replay",decision:a.decision}}function so(e,t){let n=e.receipt;if(at(n,["tool","graphSha256","outcome"],"Evidence receipt"),e.redactedCaller)Cn(n,["caller","recordDigest"],"Redacted evidence receipt"),we(n,ao,"Redacted evidence receipt"),we(ee(n.outcome,"Evidence outcome"),["status","ok","code","roots"],"Redacted evidence outcome");else{at(n,["caller","recordDigest"],"Evidence receipt");let o=M(n,"recordDigest","Evidence receipt");if(!it.test(o)||o!==bo(n))throw new Error("Receipt bundle record digest mismatch.");Qn(n.caller)}let r=M(n,"tool","Evidence receipt");if(!oo.has(r))throw new Error("Evidence receipt tool is not a Knolo evidence tool.");if(!(n.graphSha256===null||it.test(String(n.graphSha256))))throw new Error("Evidence receipt graph digest is invalid.");return mo(n.outcome),{ok:!0,version:ct,type:jt,receiptId:M(n,"receiptId","Evidence receipt"),byteSha256:e.pack.byteSha256,stateRoot:t.stateRoot,principal:e.principal,redactedCaller:e.redactedCaller,integrity:"record-and-pins",tool:r,toolReplayed:!1}}function lo(e){let t=ee(e,"Receipt bundle");if(we(t,["version","type","pack","principal","policy","redacted","receipt"],"Receipt bundle"),t.version!==ct)throw new Error("Unsupported receipt bundle.");if(t.type!==Ge&&t.type!==jt)throw new Error("Unsupported receipt bundle type.");let n=ee(t.pack,"Receipt bundle pack");we(n,["byteSha256","stateRoot","reference"],"Receipt bundle pack");let r=M(n,"byteSha256","Receipt bundle pack"),o=M(n,"stateRoot","Receipt bundle pack");if(!it.test(r)||!Mt.test(o))throw new Error("Receipt bundle pack pin is invalid.");if(n.reference!==void 0){let m=M(n,"reference","Receipt bundle pack");if(!no.test(m))throw new Error("Receipt bundle pack reference is invalid.")}let i=M(t,"principal","Receipt bundle");if(!i)throw new Error("Receipt bundle principal is empty.");let a=t.policy;try{ye(a)}catch(m){throw new Error(`Receipt bundle policy is invalid: ${Gt(m)}`)}let c=fo(t.redacted),s=ee(t.receipt,"Receipt");if(M(s,"version","Receipt")!==t.type)throw new Error("Receipt version does not match the bundle type.");let d=M(s,"receiptId","Receipt");if(!(t.type===Ge?eo:to).test(d))throw new Error("Receipt id is invalid.");if(!M(s,"createdAt","Receipt"))throw new Error("Receipt createdAt is empty.");if(!M(s,"imageId","Receipt"))throw new Error("Receipt imageId is empty.");let g=M(s,"byteSha256","Receipt"),E=M(s,"stateRoot","Receipt");if(!it.test(g)||!Mt.test(E))throw new Error("Receipt image pin is invalid.");if(s.match!==void 0&&!ro.has(String(s.match)))throw new Error("Query receipt match is invalid.");return{type:t.type,pack:n,principal:i,policy:a,redactedCaller:c,receipt:s,receiptByteSha256:g,receiptStateRoot:E}}function fo(e){if(e===null)return!1;let t=ee(e,"Receipt bundle redaction");if(we(t,["caller"],"Receipt bundle redaction"),t.caller!==!0)throw new Error("Receipt bundle redaction must name the caller.");return!0}function uo(e,t,n){if(e.hitCount!==void 0&&(!Number.isSafeInteger(e.hitCount)||e.hitCount<0||e.hitCount!==n.allowedHits.length))throw new Error("Receipt bundle hit count mismatch.");if(e.durationMs!==void 0&&(!Number.isSafeInteger(e.durationMs)||e.durationMs<0))throw new Error("Receipt bundle duration is invalid.");if(!Array.isArray(e.returned))throw new Error("Query receipt returned entries are invalid.");for(let r of e.returned){let o=ee(r,"Query receipt span"),i=M(o,"objectId","Query receipt span"),a=o.start,c=o.end;if(!n.allowedHits.some(l=>l.objectId===i)||!Number.isSafeInteger(a)||!Number.isSafeInteger(c))throw new Error("Receipt bundle returned an unauthorized object.");let s=t.objects.find(l=>l.id===i);if(!s||a<0||c<a||c>s.bytes.length)throw new Error("Receipt bundle evidence range is invalid.")}}function ho(e){let t={...e};return delete t.recordDigest,x($r,A(t))}function bo(e){let t={...e};return delete t.recordDigest,ie(O().encode(JSON.stringify(Zt(t))))}function Zt(e){if(Array.isArray(e))return e.map(Zt);if(e&&typeof e=="object"){let t=e,n={};for(let r of Object.keys(t).sort())t[r]!==void 0&&(n[r]=Zt(t[r]));return n}return e}function Qn(e){let t=ee(e,"Receipt caller");if(!M(t,"agentId","Receipt caller"))throw new Error("Receipt caller agentId is empty.");for(let r of["runId","sessionId"])if(t[r]!==void 0&&typeof t[r]!="string")throw new Error(`Receipt caller ${r} is invalid.`)}function mo(e){let t=ee(e,"Evidence outcome");if(t.status!==void 0&&typeof t.status!="string")throw new Error("Evidence outcome status is invalid.");if(t.ok!==void 0&&typeof t.ok!="boolean")throw new Error("Evidence outcome ok is invalid.");if(t.code!==void 0&&typeof t.code!="string")throw new Error("Evidence outcome code is invalid.");if(t.roots!==void 0){let n=ee(t.roots,"Evidence outcome roots");for(let r of Object.values(n))if(typeof r!="string")throw new Error("Evidence outcome roots are invalid.")}}function at(e,t,n){for(let r of t)if(e[r]===void 0)throw new Error(`${n} is missing ${r}.`)}function Cn(e,t,n){for(let r of t)if(r in e)throw new Error(`${n} still contains ${r}.`)}function we(e,t,n){for(let r of Object.keys(e))if(!t.includes(r))throw new Error(`${n} has unknown field ${r}.`)}function ee(e,t){if(!e||typeof e!="object"||Array.isArray(e))throw new Error(`${t} must be an object.`);return e}function M(e,t,n){if(typeof e[t]!="string")throw new Error(`${n} ${t} must be a string.`);return e[t]}function go(e){return e instanceof Uint8Array?e:new Uint8Array(e)}function Gt(e){return e instanceof Error?e.message:String(e)}y();var yo=e=>e<0n?-e:e;function oe(e,t){if(t<=0n)throw Error("Positive denominator required");let n=yo(e),r=t;for(;r!==0n;)[n,r]=[r,n%r];return{n:e/n,d:t/n}}var po=(e,t)=>oe(e.n*t.d+t.n*e.d,e.d*t.d),Ae=(e,t)=>oe(e.n*t.d-t.n*e.d,e.d*t.d),Tt=(e,t)=>oe(e.n*t.n,e.d*t.d),wo=oe(1n,1n),st=e=>Number(e.n)/Number(e.d),Ln=e=>e.d===1n?String(e.n):e.n+"/"+e.d,je=e=>Tt(e,oe(100n,1n)),ce=e=>e.n===0n?0:e.n<0n?-1:1;function Xn(e){if(!/^(0|[1-9]\d{0,11})$/.test(e))throw Error("Expected an unsigned count, at most 12 digits");return BigInt(e)}function qn(e){let t=[...e.matchAll(/^\x60{3}csv\n([\s\S]*?)\n\x60{3}$/gm)];if(t.length!==1)throw Error("Expected one CSV ledger");let[n,...r]=t[0][1].split(`
+`);if(n!=="term,course,completed,enrolled")throw Error("Unexpected ledger header");let o={T1:{},T2:{}};for(let i of r){let a=i.split(","),[c,s,l,d]=a;if(a.length!==4||!["T1","T2"].includes(c)||!["intro","studio","all"].includes(s))throw Error("Unexpected term or course");let f=o[c];if(Object.hasOwn(f,s))throw Error("Duplicate row");let u=Xn(l),h=Xn(d);if(u>h)throw Error("Completions exceed enrollments");f[s]={c:u,n:h,rate:h?oe(u,h):null}}for(let i of Object.values(o)){if(!i.all?.rate)throw Error("Each term needs a nonempty total");if(!!i.intro!=!!i.studio)throw Error("Incomplete split");if(i.intro&&(i.intro.n+i.studio.n!==i.all.n||i.intro.c+i.studio.c!==i.all.c))throw Error("Course counts disagree with total")}return o}function Kn(e,t){return po(Tt(t,e.intro.rate),Tt(Ae(wo,t),e.studio.rate))}function Be({T1:e,T2:t},n){let r=Ae(t.all.rate,e.all.rate);if(![e,t].every(g=>g.intro?.rate&&g.studio?.rate))return{raw:r,verdict:"unknown"};if(n!==void 0&&(!Number.isInteger(n)||n<0||n>100))throw Error("Reference share must be a whole percentage between 0 and 100");let o=n===void 0?oe(e.intro.n,e.all.n):oe(BigInt(n),100n),i=Kn(e,o),a=Kn(t,o),c=Ae(a,i),s=Ae(r,c),l=Ae(t.intro.rate,e.intro.rate),d=Ae(t.studio.rate,e.studio.rate),f=ce(l)===ce(d)&&ce(l)!==0,h=f&&ce(r)===-ce(l)?"reversal":f&&ce(r)===ce(l)?"same":"mixed";return{raw:r,verdict:h,weight:o,start:i,end:a,fixed:c,residual:s,intro:l,studio:d}}function Hn(e){let t={};for(let n of["raw","intro","studio","fixed","residual"])t[n]=e[n]?Ln(je(e[n])):null;return{verdict:e.verdict,deltasPP:t,referenceIntroShare:e.weight?Ln(e.weight):null}}var xe=(e,t)=>{if(!e)throw Error(t)},Ao=new TextDecoder("utf-8",{fatal:!0});function Wt(e,t,n){let r=Bt(t,e);xe(r.ok&&r.integrity==="record-and-replay"&&r.decision==="allow","Need an allowed, replayed query"),xe(r.byteSha256===n.sha256&&r.stateRoot===n.stateRoot,"Receipt is valid, but belongs to a different edition");let{queryResult:o,authorization:i}=t.receipt,a=F(e).objects,c=new Set(i.allowedHits.map(u=>u.objectId)),s=new Map;for(let{objectId:u}of o.hits){if(!c.has(u))continue;let h=a.find(g=>g.id===u);xe(h?.kind==="chunk"&&h.meta.scope==="files","Expected a file chunk"),xe(!s.has(h.meta.path),"Duplicate evidence"),s.set(h.meta.path,{id:u,text:Ao.decode(h.bytes)})}let l=s.get("faro/ledger.md"),d=s.get("faro/method.md");xe(s.size===2&&l&&d,"Need both the course ledger and method"),xe(d.text.includes("Method ID / Método: RL1."),"Unknown comparison method");let f=qn(l.text);return{report:r,ledger:l,method:d,terms:f,summary:Hn(Be(f))}}y();var Jn={en:{tag:"A Knolo evidence lab",check:"Check receipt",eyebrow:"Faro learning center   /   Synthetic data",title:"Did both courses improve?",lead:"Completion fell from 82% to 67%. Switch the source to see how three records with identical totals give three different answers.",first:"First release",revised:"Correction",totals:"Totals only",verified:"Query verified",t1:"Term 1",t2:"Term 2",intro:"Intro",studio:"Studio",done:"Completed",notDone:"Incomplete",guide:"One mark per enrollment. Filled marks show completions.",kicker:"Reading the evidence",course:"Course",change:"Change",all:"Overall",reversal:"Yes. Both rates rose.",same:"No. Both rates fell.",unknown:"We can’t tell.",firstStory:"More people took Studio in the second term. It had the lower completion rate in both terms. The shift toward Studio outweighed the gains within each course.",revisedStory:"The final roster moved 40 enrollments from Studio to Intro, including 29 completions. Both course rates now fall. Use this correction for current reporting.",totalsStory:"The extract gives the total number of completions in each term. It leaves out how many people took and completed each course.",firstNote:"The first release shows Simpson’s paradox. The correction supersedes it.",revisedNote:"The same 67 people finished. Only their course labels changed.",totalsNote:"A missing breakdown does not imply zero completions.",whatIf:"Hold the course mix constant",mixTitle:"What if the mix stayed the same?",mixLead:"Give Intro the same share of enrollments in both terms. Move the slider to compare the two rates under that shared mix.",reset:"Use the Term 1 mix",mixLabel:"Intro share in each term",fixed:"Fixed mix",residual:"Remainder",observed:"Observed",explain:"At the Term 1 mix, the remainder measures the change due to the course mix at Term 2 rates.",custom:"This is a hypothetical comparison. The remainder is the observed change minus the change at your chosen mix.",pp:"pp = percentage points.",missingTitle:"What would resolve this?",missingBody:"Ask for enrollment and completion counts by course and term. Both the first release and the correction fit these totals, yet their course trends run in opposite directions.",footer:"Faro is fictional. The counts describe outcomes and cannot establish what caused them.",view:"Inspect source rows",evidence:"Evidence & replay",boundary:"Knolo checks the image, access decision and query result. Rate Lab separately computes the rates from the two retrieved blocks. A valid receipt alone cannot establish a conclusion.",query:"Search",integrity:"Replay",ledger:"Ledger object",method:"Comparison rule",rawData:"Retrieved course ledger",swap:"Try another edition’s receipt",download:"Save receipt",cli:"CLI output · verify and cite",license:"License & attribution",rejected:"Mismatch detected. The other receipt verifies with its own image, but fails against this edition. The selected record is unchanged.",close:"Close",switchLabel:"Source edition",failure:"Could not verify the local evidence."},es:{tag:"Un experimento con Knolo",check:"Ver recibo",eyebrow:"Centro de aprendizaje Faro   /   Datos ficticios",title:"¿Mejoraron ambos cursos?",lead:"La tasa global de finalización bajó del 82 % al 67 %. Cambia de fuente para ver cómo tres informes con los mismos totales dan respuestas distintas.",first:"Original",revised:"Corrección",totals:"Solo totales",verified:"Consulta verificada",t1:"Periodo 1",t2:"Periodo 2",intro:"Introducción",studio:"Taller",done:"Completó",notDone:"Sin completar",guide:"Cada marca representa una inscripción. Las marcas rellenas indican quién terminó el curso.",kicker:"Lectura de los datos",course:"Curso",change:"Cambio",all:"Global",reversal:"Sí. Ambas tasas subieron.",same:"No. Ambas tasas bajaron.",unknown:"No se puede saber.",firstStory:"En el segundo periodo hubo más inscripciones en Taller, el curso con menor tasa de finalización. Ese cambio de distribución pesó más que las mejoras de cada curso.",revisedStory:"La lista definitiva reasignó 40 inscripciones de Taller a Introducción. De ellas, 29 corresponden a personas que terminaron. Ahora bajan las tasas de ambos cursos. Esta es la versión vigente.",totalsStory:"El extracto indica cuántas personas terminaron en cada periodo. Faltan las inscripciones y finalizaciones de cada curso.",firstNote:"Esta versión ilustra la paradoja de Simpson. La corrección la sustituye.",revisedNote:"Terminaron las mismas 67 personas. Solo cambió el curso registrado.",totalsNote:"La falta de desglose no implica que nadie haya terminado un curso.",whatIf:"Distribución constante",mixTitle:"¿Y si la distribución fuera la misma?",mixLead:"Asigna a Introducción el mismo porcentaje de inscripciones en ambos periodos. Mueve el control para comparar las tasas con esa distribución.",reset:"Usar la distribución del primer periodo",mixLabel:"Porcentaje de Introducción en cada periodo",fixed:"Distribución fija",residual:"Resto",observed:"Observado",explain:"Con los pesos del primer periodo, el resto mide el cambio por la composición de los cursos a las tasas del segundo periodo.",custom:"Es una comparación hipotética. El resto es la diferencia entre el cambio observado y el cambio con la distribución elegida.",pp:"pp = puntos porcentuales.",missingTitle:"¿Qué información falta?",missingBody:"Pide las inscripciones y las finalizaciones por curso y periodo. Tanto el informe original como la corrección coinciden con estos totales, aunque las tendencias por curso sean opuestas.",footer:"Faro es ficticio. Los datos describen resultados y no permiten identificar sus causas.",view:"Consultar los datos",evidence:"Datos y verificación",boundary:"Knolo comprueba el archivo, los permisos de lectura y el resultado de la consulta. Rate Lab calcula las tasas a partir de los dos bloques recuperados. Un recibo válido por sí solo no demuestra una conclusión.",query:"Búsqueda",integrity:"Verificación",ledger:"Datos de origen",method:"Regla de comparación",rawData:"Registro de cursos recuperado",swap:"Probar el recibo de otra versión",download:"Descargar recibo",cli:"Salida de la CLI · verify y cite",license:"Licencia y atribución",rejected:"Se detectó otra versión. El recibo es válido con su propio archivo, pero falla con el que elegiste. Tu selección sigue intacta.",close:"Cerrar",switchLabel:"Versión de los datos",failure:"No se pudieron verificar los datos locales."}};var w=e=>document.getElementById(e),Y=(e,t)=>{w(e).textContent=t},Ft=N,zt=new URLSearchParams(location.search),X=(zt.get("lang")||document.documentElement.lang)==="es"?"es":"en",te=["first","revised","totals"].includes(zt.get("edition"))?zt.get("edition"):"first",Ie,We=()=>Jn[X],Te=e=>Ot(st(je(e)))+(X==="es"?" %":"%"),Ot=e=>e.toLocaleString(X==="es"?"es-MX":"en-US",{maximumFractionDigits:3}),St=e=>(e.n>0n?"+":"")+Ot(st(je(e))).replace("-","−")+" pp",Ee=(e,t,n="")=>{let r=document.createElement(e);return r.textContent=t,r.className=n,r};function Pn(e,t){let n=Ft.editions[e],r=Uint8Array.from(atob(n.v5),s=>s.charCodeAt(0)),{receipt:o,output:i}=n[t],a=JSON.parse(o),c=Wt(r,a,n.pin);if(i.verify.receiptId!==c.report.receiptId||i.cite.pack.stateRoot!==c.report.stateRoot||i.cite.pack.byteSha256!==c.report.byteSha256)throw Error("Citation does not match selected pack");return{image:r,bundle:a,evidence:c,output:i,receipt:o}}function _n(e,t){let n=w(e),r=[];for(let o of[!0,!1])for(let i of t.intro?["intro","studio"]:["all"]){let{n:a,c}=t[i],s=Number(o?c:a-c),l=i==="all"?"plain":i;for(let d=0;d<s;d++)r.push("mark "+l+"Color"+(o?"":" empty"))}if(r.length!==100)throw Error("The Faro chart requires 100 enrollments each term");if(!n.childElementCount)for(let o of r)n.append(document.createElement("i"));r.forEach((o,i)=>{n.children[i].className=o})}function Ut(){let e=We(),t=Number(w("mix").value),n=Be(Ie.evidence.terms,t);if(!n.fixed)return;let r=X==="es"?" ":"";Y("shareIntro",e.intro+" "+t+r+"%"),Y("shareStudio",e.studio+" "+(100-t)+r+"%"),w("mix").setAttribute("aria-valuetext",w("shareIntro").textContent+", "+w("shareStudio").textContent),Y("mix1",Te(n.start)),Y("mix2",Te(n.end)),Y("fixed",St(n.fixed)),Y("operator",n.residual.n<0n?"−":"+"),Y("residual",Ot(Math.abs(st(je(n.residual))))+" pp"),Y("raw",St(n.raw)),Y("explanation",(t===80?e.explain:e.custom)+" "+e.pp)}function Dt(){let e=We();document.documentElement.lang=X;try{Ie=Pn(te,X)}catch(i){w("workspace").hidden=!0,w("check").disabled=!0,w("invalid").hidden=!1,Y("invalid",e.failure+" "+i.message);return}w("check").disabled=!1,w("invalid").hidden=!0;let{terms:t,summary:n}=Ie.evidence,r=Be(t),o=r.verdict==="unknown";document.querySelectorAll("[data-i]").forEach(i=>{i.textContent=e[i.dataset.i]}),document.querySelectorAll("[data-lang]").forEach(i=>i.setAttribute("aria-pressed",String(i.dataset.lang===X))),document.querySelectorAll("[data-edition]").forEach(i=>i.setAttribute("aria-pressed",String(i.dataset.edition===te))),w("editions").setAttribute("aria-label",e.switchLabel),w("close").setAttribute("aria-label",e.close),w("mix").setAttribute("aria-label",e.mixLabel),Y("n1",Te(t.T1.all.rate)),Y("n2",Te(t.T2.all.rate)),_n("a",t.T1),_n("b",t.T2),w("keyIntro").hidden=w("keyStudio").hidden=o,w("keyAll").hidden=!o,Y("verdict",e[n.verdict]),Y("note",e[te+"Note"]+" "+e.pp),Y("story",e[te+"Story"]),w("rates").replaceChildren();for(let i of["intro","studio","all"]){let a=document.createElement("tr"),c=Ee("th",e[i],i==="all"?"":i+"Color");c.scope="row",a.append(c);for(let l of[t.T1,t.T2]){let d=l[i],f=Ee("td",d?Te(d.rate):"—");d&&f.append(Ee("small",d.c+" / "+d.n)),a.append(f)}let s=i==="all"?r.raw:r[i];a.append(Ee("td",s?St(s):"—")),w("rates").append(a)}w("weights").hidden=o,w("missing").hidden=!o,Ut(),w("workspace").hidden=!1}function xo(){let e=We(),{evidence:t,bundle:n,output:r}=Ie,o=t.report;Y("which",e[te]+"   /   "+X.toUpperCase()),Y("outcome",""),w("pins").replaceChildren();let i=[[e.query,n.receipt.query],[e.integrity,o.integrity+" · "+o.decision+" · "+o.receiptId],["SHA-256",o.byteSha256],["stateRoot",o.stateRoot],["bundleSha256",r.cite.bundleSha256],[e.ledger,t.ledger.id]];for(let[a,c]of i)w("pins").append(Ee("dt",a),Ee("dd",c));Y("ledger",t.ledger.text),Y("methodText",t.method.text),Y("copyright",Ft.license),Y("cli",JSON.stringify(r,null,2)),w("drawer").showModal(),w("drawer").scrollTop=0}w("swap").onclick=()=>{let e=Pn(te==="first"?"revised":"first",X),t=!1;try{Wt(Ie.image,e.bundle,Ft.editions[te].pin)}catch{t=!0}Y("outcome",t?We().rejected:We().failure)};w("download").onclick=()=>{let e=document.createElement("a");e.href=URL.createObjectURL(new Blob([Ie.receipt],{type:"application/json"})),e.download=te+"-"+X+".receipt.json",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),1e3)};w("check").onclick=w("proof").onclick=xo;w("close").onclick=()=>w("drawer").close();w("reset").onclick=()=>{w("mix").value=80,Ut()};w("mix").oninput=Ut;document.querySelectorAll("[data-lang]").forEach(e=>{e.onclick=()=>{X=e.dataset.lang,Dt()}});document.querySelectorAll("[data-edition]").forEach(e=>{e.onclick=()=>{te=e.dataset.edition,Dt()}});Dt();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{"caseId":"first-en","stateRoot":"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf","receiptId":"qr_5ff4fa71eb6e44399b652016","answer":"yes","adjustedPP":"6"}
+{"caseId":"first-es","stateRoot":"sha256-a72888be5ca43f42546cb7dc2c6756a4f006a469f02a14eeaa3d6654a29dacdf","receiptId":"qr_f3f68a11baa64741bd4ddd8b","answer":"yes","adjustedPP":"6"}
+{"caseId":"revised-en","stateRoot":"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9","receiptId":"qr_34915087f24d4199be2c3a72","answer":"no","adjustedPP":"-17/2"}
+{"caseId":"revised-es","stateRoot":"sha256-4e95ef673fd8f88770f19ab6756615f98b683b9d273bfe613c33efec0335f0e9","receiptId":"qr_86d75e60ec9e4875b1ba1ce6","answer":"no","adjustedPP":"-17/2"}
+{"caseId":"totals-en","stateRoot":"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473","receiptId":"qr_9165db4158ed4c5dad40edcb","answer":"unknown","adjustedPP":null}
+{"caseId":"totals-es","stateRoot":"sha256-7b7bb018ad3991d20c2a8baa9ba2137fb0a42614fed6aa15d881ed52b1947473","receiptId":"qr_287acd70207748fd96f8f895","answer":"unknown","adjustedPP":null}

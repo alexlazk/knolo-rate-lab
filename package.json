@@ -1,0 +1,29 @@
+{
+  "name": "knolo-rate-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Recompute a bilingual course-completion report from pinned Knolo receipts.",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify.mjs",
+    "replay": "node scripts/replay.mjs",
+    "demo": "node scripts/demo.mjs",
+    "cases": "node scripts/cases.mjs",
+    "score": "node scripts/score.mjs",
+    "package:demo": "node scripts/demo.mjs --package"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
